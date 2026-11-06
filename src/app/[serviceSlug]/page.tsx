@@ -60,6 +60,13 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   if (!page) notFound();
 
+  const pageProjects = page.projectSlugs
+    ? featuredProjects.filter((project) => page.projectSlugs?.includes(project.slug))
+    : featuredProjects.slice(0, 3);
+  const pageReviews = page.reviewNames
+    ? reviews.filter((review) => page.reviewNames?.includes(review.name))
+    : reviews.slice(0, 2);
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -79,7 +86,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
       logo: getAbsoluteUrl(business.logo),
       priceRange: "$$"
     },
-    review: getReviewSchema()
+    review: getReviewSchema().filter((review) =>
+      pageReviews.some((visibleReview) => visibleReview.name === review.author.name)
+    )
   };
 
   return (
@@ -118,20 +127,38 @@ export default async function ServicePage({ params }: ServicePageProps) {
         </div>
       </section>
 
+      {page.comparison ? (
+        <section className="bg-noble-mist py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <h2 className="max-w-3xl text-3xl font-bold uppercase leading-tight text-noble-ink sm:text-4xl">{page.comparison.title}</h2>
+            <p className="mt-5 max-w-2xl text-base leading-8 text-noble-ink/70">{page.comparison.intro}</p>
+            <div className="mt-8 divide-y divide-noble-ink/15 border-y border-noble-ink/15">
+              {page.comparison.rows.map((row) => (
+                <article key={row.option} className="grid gap-5 py-7 md:grid-cols-[0.8fr_1fr_1fr] md:gap-8">
+                  <h3 className="text-xl font-bold text-noble-ink">{row.option}</h3>
+                  <div><p className="text-xs font-bold uppercase tracking-wider text-noble-orange">Consider when</p><p className="mt-2 text-sm leading-7 text-noble-ink/70">{row.fit}</p></div>
+                  <div><p className="text-xs font-bold uppercase tracking-wider text-noble-orange">Plan for</p><p className="mt-2 text-sm leading-7 text-noble-ink/70">{row.tradeoff}</p></div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {page.detailSections?.length ? (
         <section className="border-y border-noble-ink/10 bg-[#f3eadc] py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
               <p className="text-xs font-black uppercase tracking-[0.16em] text-noble-orange">
-                {page.detailHeading ? "Planning guide" : "Refinishing Guide"}
+                {page.detailEyebrow ?? (page.detailHeading ? "Planning guide" : "Refinishing Guide")}
               </p>
               <h2 className="mt-5 text-4xl font-black uppercase leading-[0.96] text-noble-ink sm:text-5xl">
-                {page.detailHeading ?? "Plan the floor, finish, and household schedule together."}
+                {page.detailTitle ?? page.detailHeading ?? "Plan the floor, finish, and household schedule together."}
               </h2>
             </div>
-            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            <div className={page.detailLayout === "reading" ? "mt-10 divide-y divide-noble-ink/15" : "mt-10 grid gap-6 lg:grid-cols-3"}>
               {page.detailSections.map((section, index) => (
-                <article key={section.heading} className="bg-white p-6 sm:p-8">
+                <article key={section.heading} className={page.detailLayout === "reading" ? "max-w-4xl py-8 first:pt-0" : "bg-white p-6 sm:p-8"}>
                   <p className="text-xs font-black tabular-nums text-noble-orange">
                     {String(index + 1).padStart(2, "0")}
                   </p>
@@ -195,7 +222,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       </section>
 
       <section className="bg-white py-16 sm:py-24">
-        <JsonLd data={{ "@context": "https://schema.org", "@graph": getFeaturedProjectSchema() }} />
+        <JsonLd data={{ "@context": "https://schema.org", "@graph": getFeaturedProjectSchema().filter((project) => pageProjects.some((visibleProject) => getAbsoluteUrl(visibleProject.href) === project.url)) }} />
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -213,7 +240,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           </div>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
-            {featuredProjects.slice(0, 3).map((project) => (
+            {pageProjects.map((project) => (
               <Link key={project.title} href={project.href} className="group" data-track="project_card_click">
                 <div className="relative aspect-[1.18/1] overflow-hidden bg-noble-mist">
                   <Image
@@ -241,7 +268,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             </h2>
           </div>
           <div className="grid gap-5">
-            {reviews.slice(0, 2).map((review) => (
+            {pageReviews.map((review) => (
               <figure key={review.name} className="border-l-4 border-noble-orange bg-white p-6">
                 <blockquote className="text-base leading-7 text-noble-ink">
                   {review.quote}
@@ -281,6 +308,21 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 </Link>
               ))}
             </div>
+          </div>
+        </section>
+      ) : null}
+      {page.sources?.length ? (
+        <section className="bg-cream-50 py-12">
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold uppercase text-noble-ink">Further reading on matching and refinishing</h2>
+            <ul className="mt-6 max-w-3xl space-y-5">
+              {page.sources.map((source) => (
+                <li key={source.href}>
+                  <a href={source.href} className="font-bold underline underline-offset-4 hover:text-noble-orange">{source.label}</a>
+                  <p className="mt-2 text-sm leading-7 text-noble-ink/70">{source.description}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       ) : null}
