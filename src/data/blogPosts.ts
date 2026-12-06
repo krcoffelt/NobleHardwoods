@@ -1,6 +1,7 @@
 import { expandedLegacyPosts } from "./expandedLegacyPosts";
 import { seoOpportunityPosts } from "./seoOpportunityPosts";
 import { solidEngineeredPost } from "./solidEngineeredPost";
+import { winterFloorGapsPost } from "./winterFloorGapsPost";
 
 export type BlogLink = {
   label: string;
@@ -60,6 +61,7 @@ const nobleAuthor = {
 };
 
 export const blogPosts: BlogPost[] = [
+  winterFloorGapsPost,
   solidEngineeredPost,
   ...seoOpportunityPosts,
   ...expandedLegacyPosts,

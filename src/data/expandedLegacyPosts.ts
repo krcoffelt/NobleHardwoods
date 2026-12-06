@@ -84,6 +84,10 @@ export const expandedLegacyPosts: BlogPost[] = [
         ],
         links: [
           {
+            label: "Understand hardwood floor gaps in winter and when to call",
+            href: "/blog/hardwood-floor-gaps-in-winter"
+          },
+          {
             label: "Read the water and pet damage repair guide",
             href: "/blog/repair-water-pet-damaged-hardwood-floors-kc"
           },

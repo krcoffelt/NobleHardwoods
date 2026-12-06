@@ -68,6 +68,11 @@ export const servicePlanning = {
     ],
     guideLinks: [
       {
+        label: "Hardwood floor gaps in winter: when to request an assessment",
+        href: "/blog/hardwood-floor-gaps-in-winter",
+        description: "Compare seasonal movement with persistent separation, document conditions, and understand why filler may be the wrong first step."
+      },
+      {
         label: "Can water- or pet-damaged hardwood be repaired?",
         href: "/blog/repair-water-pet-damaged-hardwood-floors-kc",
         description: "Explore stain depth, damaged boards, moisture concerns, and repair versus replacement."

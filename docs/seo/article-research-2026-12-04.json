@@ -1,0 +1,2041 @@
+{
+  "retrievedDate": "2026-12-04",
+  "status": "Research and implementation brief; no publication authorized",
+  "decision": "Complete and refresh the existing unpublished winter-gap draft as a new typed article.",
+  "primaryKeyword": "hardwood floor gaps in winter",
+  "secondaryQueries": [
+    "gaps in hardwood floors",
+    "hardwood floor humidity",
+    "hardwood floors separating winter",
+    "should I fill gaps in hardwood floors"
+  ],
+  "intent": "Help an existing-floor homeowner decide what to document, what not to fill, and when to request an assessment.",
+  "seasonalRationale": "Heating-season moisture movement supported by NWFA guidance. No claim about current local weather or a proven December search-volume peak.",
+  "cannibalization": "General care has one humidity section; material guide addresses product selection; repair page owns commercial Kansas City repair intent. No winter-gap route appears in current checkout or fetched live sitemap.",
+  "alternatives": [
+    {
+      "topic": "Water versus oil polyurethane",
+      "reason": "Competitor coverage exists but many broad terms are substantially harder; winter relevance is weaker."
+    },
+    {
+      "topic": "Dark stains and parquet refinishing",
+      "reason": "Existing stain/refinishing articles overlap; less seasonal relevance."
+    }
+  ],
+  "metrics": {
+    "archetype": "keyword-table",
+    "title": "Keyword metrics \u2014 5 keyword(s)",
+    "subtitle": "US",
+    "summary": "5 keyword(s), 4 with data (US). Volume 10\u2013590.",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "Volume",
+        "format": "integer"
+      },
+      {
+        "key": "cpc",
+        "label": "CPC",
+        "format": "currency"
+      },
+      {
+        "key": "difficulty",
+        "label": "Difficulty",
+        "format": "integer"
+      },
+      {
+        "key": "competition",
+        "label": "Competition",
+        "format": "decimal"
+      },
+      {
+        "key": "intents",
+        "label": "Intent",
+        "format": "intents"
+      }
+    ],
+    "rows": [
+      {
+        "keyword": "gaps in hardwood floors",
+        "cells": {
+          "volume": 590,
+          "cpc": 0.4,
+          "difficulty": 6,
+          "competition": 0.32,
+          "intents": [
+            "I"
+          ]
+        },
+        "sparkline": [
+          20,
+          10,
+          20,
+          10,
+          10,
+          10,
+          10,
+          590,
+          590,
+          590,
+          590,
+          590
+        ],
+        "dataFound": true
+      },
+      {
+        "keyword": "water based vs oil based polyurethane",
+        "cells": {
+          "volume": 10,
+          "cpc": 0.02,
+          "difficulty": 19,
+          "competition": 0.16,
+          "intents": [
+            "I"
+          ]
+        },
+        "sparkline": [
+          30,
+          10,
+          10,
+          10,
+          50,
+          10,
+          10,
+          30,
+          10,
+          10,
+          10,
+          10
+        ],
+        "dataFound": true
+      },
+      {
+        "keyword": "should i fill gaps in hardwood floors",
+        "cells": {
+          "volume": null,
+          "cpc": null,
+          "difficulty": null,
+          "competition": null,
+          "intents": null
+        },
+        "sparkline": [],
+        "dataFound": false
+      },
+      {
+        "keyword": "hardwood floor humidity",
+        "cells": {
+          "volume": 110,
+          "cpc": 0,
+          "difficulty": 3,
+          "competition": 0.03,
+          "intents": [
+            "I"
+          ]
+        },
+        "sparkline": [
+          170,
+          170,
+          170,
+          170,
+          170,
+          140,
+          140,
+          140,
+          110,
+          110,
+          110,
+          110
+        ],
+        "dataFound": true
+      },
+      {
+        "keyword": "hardwood floor gaps in winter",
+        "cells": {
+          "volume": 70,
+          "cpc": 0,
+          "difficulty": 7,
+          "competition": 0,
+          "intents": [
+            "I"
+          ]
+        },
+        "sparkline": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          30,
+          30,
+          30,
+          30,
+          90
+        ],
+        "dataFound": true
+      }
+    ],
+    "notes": [
+      "1 keyword(s) returned no data."
+    ],
+    "sparklineMonths": [
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ]
+  },
+  "comparison": {
+    "totta": {
+      "data": [
+        {
+          "keyword": "wood flooring gaps",
+          "volume": 590,
+          "cpc": 0.4,
+          "competition": 0.32,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 13,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0.8,
+          "traffic": 2
+        },
+        {
+          "keyword": "wooden flooring gaps",
+          "volume": 590,
+          "cpc": 0.4,
+          "competition": 0.32,
+          "difficulty": 16,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "top_stories",
+            "people_also_ask",
+            "images",
+            "related_searches"
+          ],
+          "position": 12,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0.4,
+          "traffic": 1
+        },
+        {
+          "keyword": "gaps between hardwood floor boards",
+          "volume": 170,
+          "cpc": 0,
+          "competition": 0.62,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 38,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps between wood floor boards",
+          "volume": 170,
+          "cpc": 0,
+          "competition": 0.62,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 41,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps between hardwood floor planks",
+          "volume": 170,
+          "cpc": 0,
+          "competition": 0.62,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 40,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps between wood floor planks",
+          "volume": 170,
+          "cpc": 0,
+          "competition": 0.62,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 39,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gap between hardwood floor and wall",
+          "volume": 70,
+          "cpc": 0,
+          "competition": 0.01,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 53,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps in old hardwood floors",
+          "volume": 70,
+          "cpc": 0,
+          "competition": 0.13,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "bads",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 34,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps in hardwood floor after installation",
+          "volume": 40,
+          "cpc": 0,
+          "competition": 0.04,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 32,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood gaps",
+          "volume": 30,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 4,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 32,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood floor has gaps",
+          "volume": 30,
+          "cpc": 1.27,
+          "competition": 0.46,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 29,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "wood floor has gaps",
+          "volume": 30,
+          "cpc": 1.27,
+          "competition": 0.46,
+          "difficulty": 4,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 7,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood floors have gaps",
+          "volume": 30,
+          "cpc": 1.27,
+          "competition": 0.46,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 5,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "how to repair gap in hardwood floor",
+          "volume": 30,
+          "cpc": 0,
+          "competition": 0.92,
+          "difficulty": 7,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "top_stories",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 87,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "filling gaps in hardwood floors sawdust",
+          "volume": 30,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 88,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps in wood floor planks",
+          "volume": 20,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 7,
+          "total_sites": 0,
+          "intents": [
+            "C"
+          ],
+          "serp_features": [
+            "featured_snippets",
+            "top_stories",
+            "people_also_ask",
+            "shopping_results",
+            "related_searches"
+          ],
+          "position": 16,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood floors separating winter",
+          "volume": 20,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 4,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "people_also_ask",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 62,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "large gaps in hardwood floors",
+          "volume": 20,
+          "cpc": 0,
+          "competition": 0.16,
+          "difficulty": 11,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "top_stories",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 28,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gap wood",
+          "volume": 20,
+          "cpc": 0,
+          "competition": 0.14,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I",
+            "N"
+          ],
+          "serp_features": [
+            "sitelinks",
+            "top_stories",
+            "images",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 51,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps in new hardwood floor",
+          "volume": 20,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 10,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "large gaps in wood floor",
+          "volume": 20,
+          "cpc": 0,
+          "competition": 0.16,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 32,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gapping whole",
+          "volume": 20,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 18,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 66,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "engineered hardwood gaps",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "C"
+          ],
+          "serp_features": [
+            "people_also_ask",
+            "images",
+            "shopping_results",
+            "sge",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 43,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gap floor",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0.23,
+          "difficulty": 17,
+          "total_sites": 0,
+          "intents": [
+            "C"
+          ],
+          "serp_features": [
+            "top_stories",
+            "people_also_ask",
+            "images",
+            "shopping_results",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 28,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood floor problems gaps",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 5,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood floor repair gaps in the planks",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 1,
+          "difficulty": 17,
+          "total_sites": 0,
+          "intents": [
+            "I",
+            "N"
+          ],
+          "serp_features": [
+            "featured_snippets",
+            "reviews",
+            "sitelinks",
+            "top_stories",
+            "people_also_ask",
+            "images",
+            "related_searches"
+          ],
+          "position": 27,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood floor separating winter",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 4,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "people_also_ask",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 60,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "wood flooring gaps appearing",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0.14,
+          "difficulty": 11,
+          "total_sites": 0,
+          "intents": [
+            "I",
+            "N"
+          ],
+          "serp_features": [
+            "featured_snippets",
+            "reviews",
+            "sitelinks",
+            "top_stories",
+            "people_also_ask",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 10,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps appearing in wooden floor",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0.14,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 7,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps in engineered wood floor",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 42,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "no more gaps timber flooring",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "images",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 62,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "small gaps in hardwood floor",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0.11,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 30,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps in hardwood",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0.39,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 32,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps between boards hardwood floors",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "sge",
+            "related_searches"
+          ],
+          "position": 33,
+          "url": "https://tottahardwoods.com/blog/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "gaps between hardwood floor",
+          "volume": 10,
+          "cpc": 0,
+          "competition": 0.17,
+          "difficulty": 12,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "top_stories",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 18,
+          "url": "https://tottahardwoods.com/the-three-main-reasons-why-hardwood-floors-have-gaps/",
+          "price": 0,
+          "traffic": 0
+        }
+      ]
+    },
+    "noble": {
+      "data": []
+    },
+    "ripp": {
+      "data": [
+        {
+          "keyword": "hardwood floors",
+          "volume": 90500,
+          "cpc": 1.09,
+          "competition": 1,
+          "difficulty": 72,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "related_searches"
+          ],
+          "position": 35,
+          "url": "https://rippnfinish.com/sanding-pre-finished-hardwood-flooring/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "oil based polyurethane",
+          "volume": 5400,
+          "cpc": 0.22,
+          "competition": 0.93,
+          "difficulty": 65,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 8,
+          "url": "https://rippnfinish.com/whats-the-difference-between-oil-and-water-borne-finishes/",
+          "price": 1.76,
+          "traffic": 8
+        },
+        {
+          "keyword": "oil based poly",
+          "volume": 3600,
+          "cpc": 0.22,
+          "competition": 0.93,
+          "difficulty": 60,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 6,
+          "url": "https://rippnfinish.com/whats-the-difference-between-oil-and-water-borne-finishes/",
+          "price": 0.88,
+          "traffic": 4
+        },
+        {
+          "keyword": "water based poly",
+          "volume": 3200,
+          "cpc": 0.21,
+          "competition": 0.98,
+          "difficulty": 60,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 29,
+          "url": "https://rippnfinish.com/whats-the-difference-between-oil-and-water-borne-finishes/",
+          "price": 1.68,
+          "traffic": 8
+        },
+        {
+          "keyword": "floor stain",
+          "volume": 2400,
+          "cpc": 0.33,
+          "competition": 0.97,
+          "difficulty": 62,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 4,
+          "url": "https://rippnfinish.com/hardwood-floor-stains/",
+          "price": 2.97,
+          "traffic": 9
+        },
+        {
+          "keyword": "finished hardwood flooring",
+          "volume": 1900,
+          "cpc": 0.68,
+          "competition": 1,
+          "difficulty": 48,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "related_searches"
+          ],
+          "position": 64,
+          "url": "https://rippnfinish.com/pre-finished-hardwood-cost-vs-site-finished-hardwood-cost/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "black floor",
+          "volume": 1800,
+          "cpc": 0.4,
+          "competition": 1,
+          "difficulty": 56,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "related_searches"
+          ],
+          "position": 1,
+          "url": "https://rippnfinish.com/blackhardwoodflooring/",
+          "price": 2.8,
+          "traffic": 7
+        },
+        {
+          "keyword": "wood floor finish",
+          "volume": 1800,
+          "cpc": 0.63,
+          "competition": 1,
+          "difficulty": 56,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 55,
+          "url": "https://rippnfinish.com/hardwood-floor-finish/matte-hardwood-floor-finish/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "refinish wood floors",
+          "volume": 1600,
+          "cpc": 2.82,
+          "competition": 0.62,
+          "difficulty": 45,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "related_searches"
+          ],
+          "position": 18,
+          "url": "https://rippnfinish.com/diy-floor-refinishing/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood floor finish",
+          "volume": 1300,
+          "cpc": 0.63,
+          "competition": 1,
+          "difficulty": 63,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 75,
+          "url": "https://rippnfinish.com/hardwood-floor-finish/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "maple hardwood",
+          "volume": 810,
+          "cpc": 0.51,
+          "competition": 1,
+          "difficulty": 11,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 47,
+          "url": "https://rippnfinish.com/staining-maple-hardwood-floors-oil-vs-water-based-polyurethane/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "floor resurfacing",
+          "volume": 720,
+          "cpc": 3.74,
+          "competition": 0.81,
+          "difficulty": 17,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 44,
+          "url": "https://rippnfinish.com/diy-floor-refinishing/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "black flooring",
+          "volume": 660,
+          "cpc": 0.33,
+          "competition": 1,
+          "difficulty": 7,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "related_searches"
+          ],
+          "position": 11,
+          "url": "https://rippnfinish.com/blackhardwoodflooring/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "prefinished hardwood floors",
+          "volume": 660,
+          "cpc": 0.78,
+          "competition": 1,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 18,
+          "url": "https://rippnfinish.com/pre-finished-hardwood-cost-vs-site-finished-hardwood-cost/",
+          "price": 0.78,
+          "traffic": 1
+        },
+        {
+          "keyword": "dark hardwood floor stain",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 0.99,
+          "difficulty": 8,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 20,
+          "url": "https://rippnfinish.com/tag/dark-stained-floors/",
+          "price": 0.33,
+          "traffic": 1
+        },
+        {
+          "keyword": "dark stained hardwood floors",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 0.99,
+          "difficulty": 8,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 35,
+          "url": "https://rippnfinish.com/blackhardwoodflooring/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood borders",
+          "volume": 590,
+          "cpc": 0.56,
+          "competition": 0.89,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "T"
+          ],
+          "serp_features": [
+            "images",
+            "shopping_results",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 2,
+          "url": "https://rippnfinish.com/walnut-border-hardwood-flooring-lees-summit-mo/",
+          "price": 0.56,
+          "traffic": 1
+        },
+        {
+          "keyword": "hardwood stain",
+          "volume": 590,
+          "cpc": 0.39,
+          "competition": 0.95,
+          "difficulty": 11,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 2,
+          "url": "https://rippnfinish.com/hardwood-floor-stains/",
+          "price": 0.39,
+          "traffic": 1
+        },
+        {
+          "keyword": "oil or water based polyurethane",
+          "volume": 590,
+          "cpc": 0.01,
+          "competition": 0.17,
+          "difficulty": 12,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 88,
+          "url": "https://rippnfinish.com/whats-the-difference-between-oil-and-water-borne-finishes/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "staining hardwood floors darker",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 0.99,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 33,
+          "url": "https://rippnfinish.com/tag/dark-stained-floors/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "wood floor borders",
+          "volume": 590,
+          "cpc": 0.56,
+          "competition": 0.89,
+          "difficulty": 9,
+          "total_sites": 0,
+          "intents": [
+            "T"
+          ],
+          "serp_features": [
+            "sitelinks",
+            "images",
+            "shopping_results",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 71,
+          "url": "https://rippnfinish.com/tag/hardwood-floor-installation/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "border hardwood floor",
+          "volume": 590,
+          "cpc": 0.56,
+          "competition": 0.89,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "T"
+          ],
+          "serp_features": [
+            "images",
+            "shopping_results",
+            "related_searches"
+          ],
+          "position": 1,
+          "url": "https://rippnfinish.com/walnut-border-hardwood-flooring-lees-summit-mo/",
+          "price": 0.56,
+          "traffic": 1
+        },
+        {
+          "keyword": "dark stain hardwood floor",
+          "volume": 590,
+          "cpc": 0.32,
+          "competition": 1,
+          "difficulty": 8,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 31,
+          "url": "https://rippnfinish.com/tag/dark-stained-floors/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "dark stain hardwood floors",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 0.99,
+          "difficulty": 8,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 39,
+          "url": "https://rippnfinish.com/tag/dark-stained-floors/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood floors with borders",
+          "volume": 590,
+          "cpc": 0.56,
+          "competition": 0.89,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "T"
+          ],
+          "serp_features": [
+            "people_also_ask",
+            "images",
+            "shopping_results",
+            "related_searches",
+            "image_in_block",
+            "places_sites_products"
+          ],
+          "position": 49,
+          "url": "https://rippnfinish.com/advantages-of-unfinished-hardwood-floors/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood staining",
+          "volume": 590,
+          "cpc": 0.39,
+          "competition": 0.95,
+          "difficulty": 8,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 3,
+          "url": "https://rippnfinish.com/hardwood-floor-stains/",
+          "price": 0.39,
+          "traffic": 1
+        },
+        {
+          "keyword": "stain hardwood",
+          "volume": 590,
+          "cpc": 0.39,
+          "competition": 0.95,
+          "difficulty": 10,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 2,
+          "url": "https://rippnfinish.com/hardwood-floor-stains/",
+          "price": 0.78,
+          "traffic": 2
+        },
+        {
+          "keyword": "stains on hardwood",
+          "volume": 590,
+          "cpc": 0.39,
+          "competition": 0.95,
+          "difficulty": 6,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "video",
+            "images",
+            "sge"
+          ],
+          "position": 3,
+          "url": "https://rippnfinish.com/hardwood-floor-stains/",
+          "price": 1.17,
+          "traffic": 3
+        },
+        {
+          "keyword": "floor hardwood price",
+          "volume": 590,
+          "cpc": 1.04,
+          "competition": 1,
+          "difficulty": 26,
+          "total_sites": 0,
+          "intents": [
+            "C"
+          ],
+          "serp_features": [
+            "reviews",
+            "people_also_ask",
+            "images",
+            "shopping_results",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 89,
+          "url": "https://rippnfinish.com/pre-finished-hardwood-cost-vs-site-finished-hardwood-cost/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "refinishing parquet hardwood floors",
+          "volume": 590,
+          "cpc": 1.7,
+          "competition": 0.4,
+          "difficulty": 10,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "related_searches"
+          ],
+          "position": 30,
+          "url": "https://rippnfinish.com/sanding-pre-finished-hardwood-flooring/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "dark stain on hardwood floor",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 0.99,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 13,
+          "url": "https://rippnfinish.com/sable-black-stain-color-platte-city-mo/",
+          "price": 0.33,
+          "traffic": 1
+        },
+        {
+          "keyword": "dark hardwood floor stains",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 0.99,
+          "difficulty": 7,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 37,
+          "url": "https://rippnfinish.com/tag/dark-stained-floors/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "dark stain for wood floors",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 0.99,
+          "difficulty": 8,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 20,
+          "url": "https://rippnfinish.com/tag/dark-stained-floors/",
+          "price": 0.33,
+          "traffic": 1
+        },
+        {
+          "keyword": "dark stain wood floors",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 0.99,
+          "difficulty": 7,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "C"
+          ],
+          "serp_features": [
+            "local_pack",
+            "reviews",
+            "video",
+            "people_also_ask",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 37,
+          "url": "https://rippnfinish.com/blackhardwoodflooring/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "dark stain for hardwood floors",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 0.99,
+          "difficulty": 8,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches",
+            "places_sites_products"
+          ],
+          "position": 25,
+          "url": "https://rippnfinish.com/tag/dark-stained-floors/",
+          "price": 0.66,
+          "traffic": 2
+        },
+        {
+          "keyword": "water based or oil based polyurethane",
+          "volume": 590,
+          "cpc": 0.01,
+          "competition": 0.17,
+          "difficulty": 11,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "sge",
+            "related_searches"
+          ],
+          "position": 29,
+          "url": "https://rippnfinish.com/whats-the-difference-between-oil-and-water-borne-finishes/",
+          "price": 0.01,
+          "traffic": 1
+        },
+        {
+          "keyword": "refinished parquet floors",
+          "volume": 590,
+          "cpc": 1.7,
+          "competition": 0.4,
+          "difficulty": 13,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 29,
+          "url": "https://rippnfinish.com/sanding-pre-finished-hardwood-flooring/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "hardwood flooring border",
+          "volume": 590,
+          "cpc": 0.56,
+          "competition": 0.89,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "L",
+            "T"
+          ],
+          "serp_features": [
+            "local_pack",
+            "people_also_ask",
+            "images",
+            "shopping_results",
+            "related_searches",
+            "image_in_block",
+            "places_sites_products"
+          ],
+          "position": 91,
+          "url": "https://rippnfinish.com/walnut-border-hardwood-flooring-lees-summit-mo/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "stain colors for maple wood",
+          "volume": 590,
+          "cpc": 0.33,
+          "competition": 1,
+          "difficulty": 5,
+          "total_sites": 0,
+          "intents": [
+            "C"
+          ],
+          "serp_features": [
+            "sitelinks",
+            "top_stories",
+            "people_also_ask",
+            "images",
+            "shopping_results",
+            "sge",
+            "related_searches",
+            "image_in_block"
+          ],
+          "position": 84,
+          "url": "https://rippnfinish.com/staining-maple-hardwood-floors-oil-vs-water-based-polyurethane/",
+          "price": 0,
+          "traffic": 0
+        },
+        {
+          "keyword": "dog urine wood floor stain",
+          "volume": 590,
+          "cpc": 0,
+          "competition": 0,
+          "difficulty": 8,
+          "total_sites": 0,
+          "intents": [
+            "I"
+          ],
+          "serp_features": [
+            "reviews",
+            "video",
+            "people_also_ask",
+            "images",
+            "find_results_on",
+            "sge",
+            "related_searches"
+          ],
+          "position": 31,
+          "url": "https://rippnfinish.com/spot-treating-pet-stains-on-hardwood-floors/",
+          "price": 0,
+          "traffic": 0
+        }
+      ]
+    }
+  },
+  "caveats": [
+    "US provider estimates, not Kansas City volume.",
+    "Do not sum overlapping query variants.",
+    "No-result domain database rows do not prove zero visibility or traffic.",
+    "Prior November local project positions are historical, not current rankings."
+  ],
+  "h1": "Hardwood Floor Gaps in Winter: A Kansas City Repair Guide",
+  "seoTitle": "Hardwood Floor Gaps in Winter | Kansas City Repair Guide",
+  "slug": "hardwood-floor-gaps-in-winter",
+  "description": "Hardwood floor gaps in winter? Learn what to document, why filler can cause problems, and when to request a repair assessment for your Kansas City home.",
+  "outline": [
+    "Why gaps appear in winter",
+    "Seasonal movement versus damage decision table",
+    "Room humidity and product-specific guidance",
+    "Observation log",
+    "Why filling seasonal gaps can backfire",
+    "Repair assessment and scope",
+    "Refinishing limitations",
+    "Photo checklist and local CTA"
+  ],
+  "faqs": [
+    "Are winter gaps normal?",
+    "How wide is too wide?",
+    "Should I wait until summer?",
+    "Will a recoat fix gaps?",
+    "Does engineered wood move?",
+    "What about gaps after installation?"
+  ],
+  "incomingLinks": [
+    "Repair service guideLinks",
+    "General care humidity section"
+  ],
+  "outgoingLinks": [
+    "Repair",
+    "Refinishing",
+    "Care guide",
+    "Water/pet damage guide",
+    "Material guide",
+    "Briarcliff project",
+    "Kansas City/Prairie Village areas",
+    "Contact"
+  ],
+  "author": "Noble Hardwoods (organization; no invented individual review attribution)",
+  "image": "/images/noble-hardwoods-hero.jpg",
+  "imageContext": "Verified Briarcliff project context photo, not a diagnostic winter-gap photo",
+  "proof": "Briarcliff installation/repair/refinish case study and verified Alan Yuelkenbeck restoration review; neither claimed to document seasonal-gap repair.",
+  "sources": [
+    {
+      "url": "https://woodfloors.org/avoiding-winter-weather-woes/",
+      "claims": "Winter moisture movement and general humidity guidance"
+    },
+    {
+      "url": "https://woodfloors.org/problem-prevention/",
+      "claims": "Persistent or large gaps merit professional review"
+    },
+    {
+      "url": "https://hardwoodfloorsmag.com/2017/10/02/tis-season-understanding-seasonal-related-issues/",
+      "claims": "Filler risk, engineered response, assessment measurements"
+    },
+    {
+      "url": "https://www.bruce.com/en-us/support/hardwood-flooring-faqs.html",
+      "claims": "Manufacturer humidity guidance differs from association general advice"
+    },
+    {
+      "url": "https://woodfloors.org/refinishing-your-floors/",
+      "claims": "Maintenance coat versus resand"
+    }
+  ]
+}
