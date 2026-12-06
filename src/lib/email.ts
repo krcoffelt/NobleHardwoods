@@ -22,6 +22,7 @@ export async function sendLeadEmails({
   const fromEmail = process.env.RESEND_FROM_EMAIL;
   const internalToEmail =
     process.env.RESEND_INTERNAL_TO_EMAIL || "noblehardwoodskcmo@gmail.com";
+  const internalCcEmail = process.env.RESEND_INTERNAL_CC_EMAIL?.trim();
 
   if (!resendApiKey || !fromEmail) {
     throw new Error("Resend server configuration is missing.");
@@ -46,6 +47,9 @@ export async function sendLeadEmails({
     resend.emails.send({
       from: fromEmail,
       to: internalToEmail,
+      ...(internalCcEmail && internalCcEmail.toLowerCase() !== internalToEmail.toLowerCase()
+        ? { cc: internalCcEmail }
+        : {}),
       ...(lead.email ? { replyTo: lead.email } : {}),
       subject: `New Website Lead: ${lead.projectType} in ${location}`,
       html: internalEmailHtml({ lead, leadId, fullName, fileReferences })
