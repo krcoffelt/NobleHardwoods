@@ -17,7 +17,7 @@ type SubmissionEvent = {
 export default async function handleSubmission(request: Request) {
   const { payload } = (await request.json()) as SubmissionEvent;
   if (payload?.form_name !== quoteFormName) return new Response(null, { status: 204 });
-  if (!payload.id || !payload.data) {
+  if (typeof payload.id !== "string" || !payload.id.trim() || !payload.data) {
     throw new Error("Netlify quote submission is missing its ID or form fields.");
   }
 
@@ -25,6 +25,8 @@ export default async function handleSubmission(request: Request) {
   for (const [name, value] of Object.entries(payload.data)) {
     if (typeof value === "string") fields.append(name, value);
   }
+
+  if (fields.get("company")) return new Response(null, { status: 204 });
 
   const result = validateLeadFields(fields);
   if (!result.ok) {
