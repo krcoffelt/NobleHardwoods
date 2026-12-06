@@ -167,7 +167,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </header>
 
         {post.quickAnswer ? (
-          <section aria-labelledby="quick-answer" className="border-b border-noble-ink/10 bg-[#f3eadc]">
+          <section aria-labelledby="quick-answer" className="border-b border-noble-ink/10 bg-noble-mist">
             <div className="mx-auto grid max-w-7xl gap-7 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-[0.54fr_1.46fr] lg:px-8">
               <div>
                 <p className="carpenter-eyebrow">The short answer</p>
@@ -255,7 +255,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     </ul>
                   ) : null}
 
-                  {section.callout ? <blockquote className="mt-9 border-l-4 border-noble-orange bg-[#f3eadc] px-6 py-7 text-xl font-bold leading-8 text-noble-ink sm:px-8 sm:text-2xl sm:leading-9">{section.callout}</blockquote> : null}
+                  {section.callout ? <blockquote className="mt-9 border-l-4 border-noble-orange bg-noble-mist px-6 py-7 text-xl font-bold leading-8 text-noble-ink sm:px-8 sm:text-2xl sm:leading-9">{section.callout}</blockquote> : null}
 
                   {section.links?.length ? (
                     <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
@@ -330,7 +330,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         ) : null}
       </article>
 
-      <section className="bg-[#f3eadc] py-16 sm:py-20">
+      <section className="bg-noble-mist py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.58fr_1.42fr]">
             <div>

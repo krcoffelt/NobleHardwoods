@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 type ButtonLinkProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "light";
+  variant?: "primary" | "secondary" | "light" | "dark";
   className?: string;
 };
 
@@ -16,11 +16,12 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const variants = {
     primary:
-      "bg-noble-orange text-white shadow-[0_16px_40px_rgba(239,95,61,0.18)] hover:bg-noble-orange-dark focus-visible:outline-noble-orange",
+      "bg-noble-tiger text-noble-ink hover:bg-noble-tiger-light focus-visible:outline-noble-tiger",
     secondary:
-      "border border-noble-ink/18 bg-white text-noble-ink hover:border-noble-ink hover:bg-noble-ink hover:text-white focus-visible:outline-noble-orange",
+      "border border-noble-ink/10 bg-noble-mist text-noble-ink hover:bg-cream-200 focus-visible:outline-noble-ink",
     light:
-      "border-2 border-white/70 bg-transparent text-white hover:border-white hover:bg-white hover:text-noble-ink focus-visible:outline-white"
+      "border border-white/25 bg-white/5 text-white hover:border-white hover:bg-white hover:text-noble-ink focus-visible:outline-white",
+    dark: "bg-noble-night text-white hover:bg-noble-night-2 focus-visible:outline-noble-night"
   };
   const trackingEvent = href.startsWith("tel:")
     ? "phone_click"
@@ -34,7 +35,7 @@ export function ButtonLink({
     <Link
       href={href}
       data-track={trackingEvent}
-      className={`inline-flex min-h-14 items-center justify-center rounded-sm px-7 text-sm font-bold transition duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-[3.25rem] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[0.95rem] font-semibold transition duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${variants[variant]} ${className}`}
     >
       {children}
     </Link>

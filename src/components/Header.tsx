@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { business, navItems } from "@/data/site";
-import { ArrowMark } from "./ArrowMark";
 import { ButtonLink } from "./ButtonLink";
 import { Logo } from "./Logo";
 
@@ -14,18 +13,18 @@ export function Header() {
   const isZeraPage = pathname === business.zeraServicesHref;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-noble-ink/8 bg-cream-50/94 text-noble-ink shadow-[0_10px_32px_rgba(27,25,23,0.05)] backdrop-blur-2xl backdrop-saturate-150">
-      <div className="mx-auto flex h-[4.75rem] max-w-[78rem] items-center justify-between px-5 sm:h-24 sm:px-6 lg:px-8 xl:px-0">
+    <header className="sticky top-0 z-50 bg-noble-night text-white">
+      <div className="mx-auto flex h-[4.5rem] max-w-[80rem] items-center justify-between gap-6 px-5 sm:h-20 sm:px-6 lg:px-8">
         <Logo />
 
-        <nav className="hidden items-center gap-8 xl:gap-10 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className={`text-[0.78rem] font-extrabold uppercase tracking-[0.06em] transition duration-300 hover:text-noble-orange ${
-                pathname === item.href ? "text-noble-orange" : ""
+              className={`text-[0.95rem] font-medium transition duration-200 hover:text-white ${
+                pathname === item.href ? "text-white underline decoration-noble-tiger decoration-2 underline-offset-8" : "text-white/72"
               }`}
             >
               {item.label}
@@ -33,44 +32,50 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-5 xl:flex">
+          <a
+            href={isZeraPage ? business.zeraPhoneHref : business.phoneHref}
+            data-track="phone_click"
+            className="whitespace-nowrap text-[0.95rem] font-medium text-white/72 transition hover:text-white"
+          >
+            {isZeraPage ? business.zeraPhone : business.phone}
+          </a>
           <ButtonLink
             href={isZeraPage ? business.zeraPhoneHref : "/contact"}
-            variant="primary"
-            className="min-h-14 px-8"
+            className="min-h-11 pl-5 pr-1.5"
           >
-            {isZeraPage ? "Call Zera" : "Get a quote"} <ArrowMark className="ml-4" />
+            {isZeraPage ? "Call Zera" : "Get a free estimate"}
+            <span className="ml-2 grid size-8 place-items-center rounded-full bg-noble-night text-white" aria-hidden="true">
+              <svg viewBox="0 0 16 16" className="size-3.5"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+            </span>
           </ButtonLink>
         </div>
 
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-sm bg-noble-orange text-sm font-semibold text-white shadow-[0_8px_22px_rgba(239,95,61,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-noble-orange lg:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:hidden"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           aria-label="Toggle navigation"
           onClick={() => setIsOpen((value) => !value)}
         >
-          <span aria-hidden="true" className="grid gap-1">
-            <span className="block h-0.5 w-6 bg-white" />
-            <span className="block h-0.5 w-6 bg-white" />
-            <span className="block h-0.5 w-6 bg-white" />
+          <span aria-hidden="true" className="grid gap-1.5">
+            <span className="block h-[1.5px] w-5 bg-white" />
+            <span className="block h-[1.5px] w-5 bg-white" />
           </span>
         </button>
       </div>
 
       {isOpen ? (
-        <div id="mobile-menu" className="border-t border-noble-ink/10 bg-cream-50/95 backdrop-blur-xl lg:hidden">
+        <div id="mobile-menu" className="border-t border-white/10 bg-noble-night lg:hidden">
           <nav className="mx-auto grid max-w-sm gap-1 px-5 py-5" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className={`rounded px-3 py-3 text-base font-medium transition hover:bg-noble-mist hover:text-noble-orange ${
-                  pathname === item.href
-                    ? "bg-noble-mist font-semibold text-noble-orange"
-                    : "text-noble-ink"
+                className={`rounded-xl px-3 py-3 text-lg font-medium transition hover:bg-white/5 ${
+                  pathname === item.href ? "bg-white/5 text-white" : "text-white/80"
                 }`}
                 onClick={() => setIsOpen(false)}
               >
@@ -80,12 +85,12 @@ export function Header() {
             <div className="mt-3 grid grid-cols-2 gap-3">
               <ButtonLink
                 href={isZeraPage ? business.zeraPhoneHref : business.phoneHref}
-                variant="secondary"
+                variant="light"
               >
-                {isZeraPage ? "Call Zera" : "Call Now"}
+                {isZeraPage ? "Call Zera" : "Call now"}
               </ButtonLink>
-              <ButtonLink href={isZeraPage ? "/" : "/contact"} variant="primary">
-                {isZeraPage ? "Noble Home" : "Get Quote"}
+              <ButtonLink href={isZeraPage ? "/" : "/contact"}>
+                {isZeraPage ? "Noble home" : "Free estimate"}
               </ButtonLink>
             </div>
           </nav>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -7,6 +8,13 @@ import { MobileStickyCTA } from "@/components/MobileStickyCTA";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { AnalyticsScripts, TrackInteractions } from "@/components/Tracking";
 import { business, socialShareImage } from "@/data/site";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-manrope"
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.siteUrl),
@@ -38,7 +46,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={manrope.variable}>
       <body>
         <AnalyticsScripts />
         <TrackInteractions />

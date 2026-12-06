@@ -163,7 +163,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-noble-orange py-14 text-white">
+      <section className="bg-noble-night py-14 text-white">
         <div className="mx-auto grid max-w-7xl gap-0 px-5 sm:px-6 lg:grid-cols-3 lg:px-8">
           {proofPoints.map((point) => (
             <div

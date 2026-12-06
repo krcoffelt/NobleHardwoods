@@ -81,19 +81,21 @@ export type LeadValidationResult =
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateLeadFields(formData: FormData): LeadValidationResult {
-  const firstName = getText(formData, "first_name");
-  const lastName = getText(formData, "last_name");
+  const fullName = getText(formData, "name").replace(/\s+/g, " ");
+  const [nameFirst = "", ...nameRest] = fullName ? fullName.split(" ") : [];
+  const firstName = fullName ? nameFirst : getText(formData, "first_name");
+  const lastName = fullName ? nameRest.join(" ") : getText(formData, "last_name");
   const phone = getText(formData, "phone");
   const email = getText(formData, "email").toLowerCase();
   const city = getText(formData, "city");
-  const projectType = getText(formData, "project_type");
-  const projectSize = getText(formData, "project_size");
+  const projectType = getText(formData, "project_type") || "Not Sure Yet";
+  const projectSize = getText(formData, "project_size") || "Not sure yet";
   const workOptions = formData
     .getAll("work_options")
     .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
     .map((value) => value.trim());
   const message = getText(formData, "message");
-  const preferredContactMethod = getText(formData, "preferred_contact_method");
+  const preferredContactMethod = getText(formData, "preferred_contact_method") || "Phone";
   const sourcePage = getText(formData, "source_page");
   const utmSource = getText(formData, "utm_source");
   const utmMedium = getText(formData, "utm_medium");
@@ -101,10 +103,9 @@ export function validateLeadFields(formData: FormData): LeadValidationResult {
 
   const errors: Record<string, string> = {};
 
-  if (!firstName) errors.first_name = "First name is required.";
-  if (!lastName) errors.last_name = "Last name is required.";
-  if (!city) errors.city = "City is required.";
-  if (!emailPattern.test(email)) errors.email = "Enter a valid email address.";
+  // Short-form leads only require a name and phone; everything else is optional.
+  if (!firstName) errors.first_name = "Enter your name.";
+  if (email && !emailPattern.test(email)) errors.email = "Enter a valid email address.";
   if (phone.replace(/\D/g, "").length < 10) errors.phone = "Enter a valid phone number.";
   if (!isProjectType(projectType)) errors.project_type = "Choose a project type.";
   if (!isProjectSize(projectSize)) errors.project_size = "Choose a project size.";

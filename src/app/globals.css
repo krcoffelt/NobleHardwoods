@@ -4,7 +4,7 @@
 
 :root {
   color-scheme: light;
-  background: #fffdf8;
+  background: #ffffff;
 }
 
 * {
@@ -21,25 +21,11 @@ section[id] {
 
 body {
   margin: 0;
-  background: #fffdf8;
-  color: #171513;
-  font-family: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  background: #ffffff;
+  color: #101014;
+  font-family: var(--font-manrope), "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-}
-
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  content: "";
-  opacity: 0.026;
-  background-image:
-    radial-gradient(circle at 20% 20%, #1b1917 0 1px, transparent 1px),
-    radial-gradient(circle at 80% 10%, #9b6438 0 1px, transparent 1px);
-  background-size: 26px 26px, 38px 38px;
-  mix-blend-mode: multiply;
 }
 
 .page-shell {
@@ -71,8 +57,9 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700;
+  font-family: var(--font-manrope), "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 h1,
@@ -88,8 +75,8 @@ h2 {
 }
 
 ::selection {
-  background: #9b6438;
-  color: #fffdf8;
+  background: #eb6641;
+  color: #101014;
 }
 
 .hero-curve {
@@ -109,18 +96,19 @@ h2 {
 }
 
 .carpenter-container {
-  width: min(100% - 2.5rem, 78rem);
+  width: min(100% - 2.5rem, 80rem);
   margin-inline: auto;
 }
 
+@layer components {
 .carpenter-eyebrow {
   display: inline-flex;
   align-items: center;
   color: #bd4023;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .carpenter-eyebrow::before {
@@ -129,19 +117,19 @@ h2 {
 
 @media (max-width: 767px) {
   .carpenter-eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.13em;
+    font-size: 0.85rem;
   }
+}
 }
 
 .carpenter-title {
-  letter-spacing: 0;
-  font-weight: 700;
-  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 500 !important;
+  line-height: 1.08;
 }
 
 .home-hero-title {
-  line-height: 0.94;
+  line-height: 1.12;
 }
 
 .carpenter-line-art {
@@ -189,11 +177,7 @@ h2 {
 }
 
 .cta-woodgrain {
-  background-image:
-    linear-gradient(rgba(27, 25, 23, 0.86), rgba(27, 25, 23, 0.92)),
-    url("/images/textures/wood-grain.jpg");
-  background-position: center;
-  background-size: cover;
+  background: #131216;
 }
 
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -242,7 +226,6 @@ h2 {
 
 @keyframes hero-media-in {
   from {
-    opacity: 0;
     transform: translate3d(2rem, 0, 0) scale(1.03);
   }
 
@@ -270,6 +253,28 @@ h2 {
   }
 }
 
+/*
+ * Refit-style type normalization for page content: the redesign uses sentence-case,
+ * medium-weight headings and labels instead of the previous bold all-caps style.
+ */
+.page-shell :is(h1, h2, h3, h4) {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.page-shell :is(h1, h2) {
+  line-height: 1.1;
+}
+
+.page-shell .uppercase {
+  text-transform: none;
+  letter-spacing: -0.005em;
+}
+
+.page-shell .uppercase:not(h1, h2, h3, h4) {
+  font-weight: 600;
+}
+
 details summary::-webkit-details-marker {
   display: none;
 }
@@ -277,10 +282,6 @@ details summary::-webkit-details-marker {
 @media (max-width: 767px), (hover: none), (pointer: coarse) {
   html {
     scroll-behavior: auto;
-  }
-
-  body::before {
-    display: none;
   }
 
   section[id] {

@@ -115,6 +115,7 @@ export const solidEngineeredPost: BlogPost = {
       ],
       links: [
         { label: "Compare white oak and red oak appearance", href: "/blog/white-oak-vs-red-oak-hardwood-floors" },
+        { label: "Plan replacing carpet beside existing hardwood", href: "/blog/replacing-carpet-with-hardwood" },
         { label: "See an installation and refinishing project in Overland Park", href: "/projects/floor-installation-and-refinishing-in-overland-park-ks" },
         { label: "NWFA: homeowner handbook", href: "https://woodfloors.org/wp-content/uploads/Homeowners_Handbook_to_Real_Wood_Floors_web.pdf", external: true }
       ]

@@ -7,6 +7,7 @@ import {
   serviceAreas,
   services
 } from "./site";
+import { floorMatchingPage } from "./floorMatchingPage";
 import { blogPosts } from "./blogPosts";
 import { serviceAreaPages } from "./serviceAreaPages";
 import { servicePlanning } from "./servicePlanning";
@@ -30,11 +31,22 @@ export type ServicePage = {
   includes: string[];
   problems: string[];
   detailHeading?: string;
+  detailEyebrow?: string;
+  detailTitle?: string;
   detailSections?: {
     heading: string;
     paragraphs: string[];
     bullets?: string[];
   }[];
+  detailLayout?: "reading";
+  projectSlugs?: string[];
+  reviewNames?: string[];
+  comparison?: {
+    title: string;
+    intro: string;
+    rows: { option: string; fit: string; tradeoff: string }[];
+  };
+  sources?: { label: string; href: string; description: string }[];
   process: string[];
   faqs: FAQ[];
   relatedServices: string[];
@@ -44,6 +56,7 @@ export type ServicePage = {
 const sharedProcess = processSteps;
 
 export const servicePages: ServicePage[] = [
+  floorMatchingPage,
   {
     slug: "hardwood-floor-refinishing-kansas-city",
     href: "/hardwood-floor-refinishing-kansas-city",
@@ -135,6 +148,15 @@ export const servicePages: ServicePage[] = [
   },
   {
     ...servicePlanning.installation,
+    guideLinks: [
+      ...(servicePlanning.installation.guideLinks ?? []),
+      { label: "Plan hardwood floor matching and lace-in repairs", href: "/hardwood-floor-matching-lace-in-kansas-city", description: "Compare matching limits, connected-room refinishing, and deliberate transitions before a remodel." },
+      {
+        label: "Replacing carpet with hardwood and matching existing floors",
+        href: "/blog/replacing-carpet-with-hardwood",
+        description: "Compare hidden-floor restoration, lace-in connections, transitions, and the scope to include in your quote."
+      }
+    ],
     slug: "hardwood-floor-installation-kansas-city",
     href: "/hardwood-floor-installation-kansas-city",
     title: "Hardwood Floor Installation",
@@ -192,6 +214,10 @@ export const servicePages: ServicePage[] = [
   },
   {
     ...servicePlanning.repair,
+    guideLinks: [
+      ...(servicePlanning.repair.guideLinks ?? []),
+      { label: "Plan hardwood floor matching and lace-in repairs", href: "/hardwood-floor-matching-lace-in-kansas-city", description: "Compare matching limits, connected-room refinishing, and deliberate transitions before a remodel." }
+    ],
     slug: "hardwood-floor-repair-kansas-city",
     href: "/hardwood-floor-repair-kansas-city",
     title: "Hardwood Floor Repair",

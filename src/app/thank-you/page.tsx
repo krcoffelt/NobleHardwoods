@@ -37,7 +37,7 @@ export default function ThankYouPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={business.phoneHref}
-                  className="inline-flex min-h-14 items-center justify-center rounded bg-noble-orange px-8 text-sm font-extrabold text-white shadow-soft transition hover:bg-noble-orange-dark active:translate-y-px"
+                  className="inline-flex min-h-14 items-center justify-center rounded-full bg-noble-tiger px-8 text-sm font-extrabold text-noble-ink shadow-soft transition hover:bg-noble-tiger-dark active:translate-y-px"
                 >
                   Call {business.phone}
                 </Link>
