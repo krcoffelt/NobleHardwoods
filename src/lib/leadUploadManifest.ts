@@ -1,6 +1,4 @@
-import "server-only";
-
-import { createHmac, timingSafeEqual } from "crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import {
   validateLeadUploadMetadata,
   type LeadUploadKind,

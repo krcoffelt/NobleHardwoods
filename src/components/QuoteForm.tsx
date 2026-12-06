@@ -10,6 +10,7 @@ import {
   validateLeadFields,
   validateLeadFiles
 } from "@/lib/lead";
+import { quoteFormName } from "@/lib/quoteForm";
 import { trackEvent } from "./Tracking";
 
 type FormErrors = Record<string, string>;
@@ -28,6 +29,7 @@ const projectChoices = [
 ] as const;
 
 const detailFields = ["email", "city", "message", "photos", "videos", "preferred_contact_method"];
+const useNetlifyForms = process.env.NEXT_PUBLIC_USE_NETLIFY_FORMS === "true";
 
 const fieldClass =
   "min-h-[3.25rem] w-full rounded-lg border border-noble-ink/10 bg-noble-mist px-4 text-base text-noble-ink outline-none transition duration-200 placeholder:text-noble-ink/40 hover:border-noble-ink/20 focus:border-noble-ink focus:bg-white";
@@ -127,32 +129,44 @@ export function QuoteForm({ className = "" }: { className?: string }) {
 
         setSubmitLabel("Uploading files...");
         await uploadProjectFiles(files, uploadResult.uploads, uploadResult.bucket);
-        formData.delete("photos");
-        formData.delete("videos");
         formData.set("upload_manifest", uploadResult.uploadManifest);
       }
 
+      formData.delete("photos");
+      formData.delete("videos");
       setSubmitLabel("Sending...");
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        body: formData
-      });
-      const result = (await response.json()) as {
-        ok?: boolean;
-        redirectUrl?: string;
-        errors?: FormErrors;
-      };
+      let redirectUrl = "/thank-you";
 
-      if (!response.ok || !result.ok) {
-        showErrors(result.errors || { form: "Something went wrong. Please try again." });
-        return;
+      if (useNetlifyForms) {
+        formData.delete("started_at");
+        const body = new URLSearchParams();
+        for (const [name, value] of formData) {
+          if (typeof value === "string") body.append(name, value);
+        }
+
+        const response = await fetch("/__forms.html", { method: "POST", body });
+        if (!response.ok) throw new Error("Netlify could not accept the quote request.");
+      } else {
+        const response = await fetch("/api/leads", { method: "POST", body: formData });
+        const result = (await response.json()) as {
+          ok?: boolean;
+          redirectUrl?: string;
+          errors?: FormErrors;
+        };
+
+        if (!response.ok || !result.ok) {
+          showErrors(result.errors || { form: "Something went wrong. Please try again." });
+          return;
+        }
+
+        redirectUrl = result.redirectUrl || redirectUrl;
       }
 
       trackEvent("lead_form_submit_success", {
         project_type: String(formData.get("project_type") || "Not Sure Yet"),
         city: String(formData.get("city") || "")
       });
-      window.location.assign(result.redirectUrl || "/thank-you");
+      window.location.assign(redirectUrl);
     } catch {
       showErrors({
         form: "We could not upload your project files or send the request. Please try again, submit without files, or call Noble Hardwoods."
@@ -166,11 +180,14 @@ export function QuoteForm({ className = "" }: { className?: string }) {
   return (
     <form
       id="quote-request-form"
+      name={quoteFormName}
+      method="post"
       ref={formRef}
       onSubmit={handleSubmit}
       className={`relative w-full rounded-xl bg-white p-5 text-noble-ink sm:p-7 ${className}`}
       noValidate
     >
+      {useNetlifyForms && <input type="hidden" name="form-name" value={quoteFormName} />}
       <input type="hidden" name="source_page" value={tracking.sourcePage} />
       <input type="hidden" name="utm_source" value={tracking.utmSource} />
       <input type="hidden" name="utm_medium" value={tracking.utmMedium} />
