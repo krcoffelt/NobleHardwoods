@@ -20,33 +20,39 @@ export async function sendLeadEmails({
 }: LeadEmailPayload): Promise<LeadEmailResult> {
   const resendApiKey = process.env.RESEND_API_KEY;
   const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const internalToEmail = process.env.RESEND_INTERNAL_TO_EMAIL || business.email;
+  const internalToEmail =
+    process.env.RESEND_INTERNAL_TO_EMAIL || "noblehardwoodskcmo@gmail.com";
 
   if (!resendApiKey || !fromEmail) {
     throw new Error("Resend server configuration is missing.");
   }
 
   const resend = new Resend(resendApiKey);
-  const fullName = `${lead.firstName} ${lead.lastName}`;
 
+  const fullName = [lead.firstName, lead.lastName].filter(Boolean).join(" ");
+  const location = lead.city || "the Kansas City area";
+
+  // Short-form leads may not include an email, so the customer confirmation is optional.
   const [customerEmail, internalEmail] = await Promise.all([
-    resend.emails.send({
-      from: fromEmail,
-      to: lead.email,
-      replyTo: business.email,
-      subject: "We received your Noble Hardwoods quote request",
-      html: customerEmailHtml(lead)
-    }),
+    lead.email
+      ? resend.emails.send({
+          from: fromEmail,
+          to: lead.email,
+          replyTo: business.email,
+          subject: "We received your Noble Hardwoods quote request",
+          html: customerEmailHtml(lead)
+        })
+      : Promise.resolve(null),
     resend.emails.send({
       from: fromEmail,
       to: internalToEmail,
-      replyTo: lead.email,
-      subject: `New Website Lead: ${lead.projectType} in ${lead.city}`,
+      ...(lead.email ? { replyTo: lead.email } : {}),
+      subject: `New Website Lead: ${lead.projectType} in ${location}`,
       html: internalEmailHtml({ lead, leadId, fullName, fileReferences })
     })
   ]);
 
-  const emailErrors = [customerEmail.error, internalEmail.error].filter(Boolean);
+  const emailErrors = [customerEmail?.error, internalEmail.error].filter(Boolean);
 
   if (emailErrors.length > 0) {
     throw new Error(
@@ -58,7 +64,7 @@ export async function sendLeadEmails({
   }
 
   return {
-    customerEmailId: customerEmail.data?.id ?? null,
+    customerEmailId: customerEmail?.data?.id ?? null,
     internalEmailId: internalEmail.data?.id ?? null
   };
 }
@@ -106,8 +112,8 @@ function internalEmailHtml({
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:24px 0;">
       ${row("Name", fullName)}
       ${row("Phone", lead.phone)}
-      ${row("Email", lead.email)}
-      ${row("City", lead.city)}
+      ${row("Email", lead.email || "Not provided")}
+      ${row("City", lead.city || "Not provided")}
       ${row("Project type", lead.projectType)}
       ${row("Project size", lead.projectSize)}
       ${row("Work options", lead.workOptions.length > 0 ? lead.workOptions.join(", ") : "None selected")}

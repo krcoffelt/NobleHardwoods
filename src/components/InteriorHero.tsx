@@ -24,63 +24,54 @@ export function InteriorHero({
   image,
   imageAlt,
   ctaHref = "/contact",
-  ctaLabel = "Get a free quote",
+  ctaLabel = "Get a free estimate",
   proof
 }: InteriorHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-cream-50 text-noble-ink">
-      <div className="absolute inset-y-0 right-0 hidden w-[46%] bg-noble-mist lg:block" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-[78rem] gap-8 px-5 pb-10 pt-11 sm:gap-10 sm:px-6 sm:py-20 lg:min-h-[38rem] lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:px-8 xl:px-0">
-        <div className="hero-enter-copy min-w-0">
-          <div className="carpenter-eyebrow max-w-full text-noble-orange">
-            <span>{eyebrow}</span>
-          </div>
-          <h1 className="carpenter-title mt-5 max-w-4xl text-[2.55rem] font-bold text-noble-ink min-[390px]:text-[2.85rem] sm:mt-6 sm:text-6xl lg:text-[4.25rem]">
+    <section className="bg-noble-night px-3 pb-3 text-white">
+      <div className="mx-auto grid max-w-[96rem] gap-6 lg:min-h-[36rem] lg:grid-cols-[0.92fr_1fr]">
+        <div className="hero-enter-copy flex min-w-0 flex-col justify-center px-2 pb-6 pt-10 sm:px-8 sm:pt-14 lg:py-16 lg:pl-11">
+          <p className="max-w-full text-sm font-medium text-white/60">{eyebrow}</p>
+          <h1 className="mt-4 max-w-3xl text-[2.4rem] font-medium leading-[1.1] tracking-[-0.03em] min-[390px]:text-[2.65rem] sm:text-[3.25rem] lg:text-[3.5rem]">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-[0.98rem] leading-7 text-noble-ink/68 sm:mt-6 sm:text-base sm:leading-8">{text}</p>
+          <p className="mt-5 max-w-xl text-[1.05rem] leading-[1.6] text-white/70 sm:text-lg">{text}</p>
           {proof ? (
-            <dl className="mt-6 flex max-w-md items-center gap-4 border-y border-noble-ink/15 py-4 sm:mt-7">
-              <div className="shrink-0 border-r border-noble-ink/15 pr-4">
+            <dl className="mt-7 flex max-w-md items-center gap-4 border-y border-white/12 py-4">
+              <div className="shrink-0 border-r border-white/12 pr-4">
                 <dt className="sr-only">Completed project count</dt>
-                <dd className="text-3xl font-bold tabular-nums tracking-[-0.04em] text-noble-orange sm:text-4xl">
+                <dd className="text-3xl font-medium tabular-nums tracking-[-0.04em] text-noble-tiger sm:text-4xl">
                   {proof.value}
                 </dd>
               </div>
               <div>
                 <dt className="sr-only">Local experience</dt>
-                <dd className="max-w-[15rem] text-xs font-bold uppercase leading-5 tracking-[0.11em] text-noble-ink/72">
-                  {proof.label}
-                </dd>
+                <dd className="max-w-[15rem] text-sm font-medium leading-5 text-white/80">{proof.label}</dd>
                 {proof.note ? (
-                  <dd className="mt-1 text-[0.68rem] font-medium leading-4 text-noble-ink/48">
-                    {proof.note}
-                  </dd>
+                  <dd className="mt-1 text-xs leading-4 text-white/55">{proof.note}</dd>
                 ) : null}
               </div>
             </dl>
           ) : null}
-          <div className="mt-7 flex max-w-sm gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center">
-            <ButtonLink href={ctaHref} className="w-full px-6 sm:w-auto sm:px-8">
+          <div className="mt-8 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:items-center">
+            <ButtonLink href={ctaHref} className="w-full sm:w-auto">
               {ctaLabel}
             </ButtonLink>
-            <ButtonLink href={business.phoneHref} variant="secondary" className="hidden px-8 sm:inline-flex">
+            <ButtonLink href={business.phoneHref} variant="light" className="hidden sm:inline-flex">
               Call {business.phone}
             </ButtonLink>
           </div>
         </div>
 
-        <div className="hero-enter-media relative mx-auto w-full max-w-xl lg:max-w-none">
-          <div className="relative aspect-[1.42/1] overflow-hidden bg-noble-mist shadow-[0_24px_70px_rgba(87,51,31,0.14)] sm:aspect-[1.35/1] lg:min-h-[31rem]">
-            <Image
-              src={image}
-              alt={imageAlt}
-              fill
-              className="object-cover"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              priority
-            />
-          </div>
+        <div className="hero-enter-media relative min-h-[18rem] overflow-hidden rounded-[14px] bg-noble-night-2 sm:min-h-[24rem] lg:min-h-0">
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            className="object-cover"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            priority
+          />
         </div>
       </div>
     </section>

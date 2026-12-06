@@ -146,7 +146,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       ) : null}
 
       {page.detailSections?.length ? (
-        <section className="border-y border-noble-ink/10 bg-[#f3eadc] py-16 sm:py-24">
+        <section className="border-y border-noble-ink/10 bg-noble-mist py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
               <p className="text-xs font-black uppercase tracking-[0.16em] text-noble-orange">
@@ -284,7 +284,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
       <FAQSection faqs={page.faqs} className="bg-white" title={`${page.title} questions`} />
       {page.guideLinks?.length ? (
-        <section className="border-y border-noble-ink/10 bg-[#f3eadc] py-12 sm:py-16">
+        <section className="border-y border-noble-ink/10 bg-noble-mist py-12 sm:py-16">
           <div className="mx-auto grid max-w-7xl gap-6 px-5 sm:px-6 lg:grid-cols-[0.58fr_1.42fr] lg:px-8">
             <div>
               <p className="carpenter-eyebrow">Planning resources</p>

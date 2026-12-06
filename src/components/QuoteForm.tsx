@@ -7,49 +7,39 @@ import {
   getLeadUploadFiles,
   getLeadUploadMetadata,
   preferredContactOptions,
-  projectSizeOptions,
-  projectTypeOptions,
   validateLeadFields,
-  validateLeadFiles,
-  workOptionOptions
+  validateLeadFiles
 } from "@/lib/lead";
-import { ArrowMark } from "./ArrowMark";
 import { trackEvent } from "./Tracking";
 
 type FormErrors = Record<string, string>;
-type FormBlockId = "contact" | "project" | "notes" | "uploads";
 type PreparedUpload = {
   path: string;
   token: string;
 };
 
-const fieldClass =
-  "min-h-12 w-full rounded-md border border-noble-ink/15 bg-white px-3.5 text-[0.95rem] font-medium text-noble-ink shadow-[0_1px_2px_rgba(27,25,23,0.04)] outline-none transition duration-200 placeholder:text-noble-ink/35 hover:border-noble-ink/25 focus:border-noble-orange focus:ring-[3px] focus:ring-noble-orange/12 sm:px-4";
+const projectChoices = [
+  { value: "Hardwood Floor Refinishing", label: "Refinishing" },
+  { value: "Hardwood Floor Installation", label: "Installation" },
+  { value: "Hardwood Floor Repair", label: "Repair" },
+  { value: "Stairs & Railings", label: "Stairs" },
+  { value: "Custom Floor/Stain Patterns", label: "Custom" },
+  { value: "Not Sure Yet", label: "Not sure" }
+] as const;
 
-const labelClass = "text-sm font-semibold leading-tight text-noble-ink";
-const helperClass = "text-xs font-normal leading-5 text-noble-ink/68";
+const detailFields = ["email", "city", "message", "photos", "videos", "preferred_contact_method"];
+
+const fieldClass =
+  "min-h-[3.25rem] w-full rounded-lg border border-noble-ink/10 bg-noble-mist px-4 text-base text-noble-ink outline-none transition duration-200 placeholder:text-noble-ink/40 hover:border-noble-ink/20 focus:border-noble-ink focus:bg-white";
+const labelClass = "text-sm font-medium text-noble-ink";
 const errorClass = "text-xs font-semibold leading-5 text-[#9f2d1c]";
 
-const blockErrorFields: Record<FormBlockId, string[]> = {
-  contact: ["first_name", "last_name", "phone", "email", "city"],
-  project: ["project_type", "project_size", "work_options", "preferred_contact_method"],
-  notes: ["message"],
-  uploads: ["photos", "videos"]
-};
-
-function getFirstErrorBlock(errors: FormErrors) {
-  const blockOrder: FormBlockId[] = ["contact", "project", "notes", "uploads"];
-  return blockOrder.find((blockId) =>
-    blockErrorFields[blockId].some((fieldName) => Boolean(errors[fieldName]))
-  );
-}
-
-export function QuoteForm() {
+export function QuoteForm({ className = "" }: { className?: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitLabel, setSubmitLabel] = useState("Request quote");
-  const [openBlock, setOpenBlock] = useState<FormBlockId | "">("contact");
+  const [submitLabel, setSubmitLabel] = useState("Get my free estimate");
+  const [showDetails, setShowDetails] = useState(false);
   const [tracking, setTracking] = useState({
     sourcePage: "",
     utmSource: "",
@@ -69,6 +59,13 @@ export function QuoteForm() {
     });
   }, []);
 
+  function showErrors(nextErrors: FormErrors) {
+    setErrors(nextErrors);
+    if (detailFields.some((field) => nextErrors[field])) {
+      setShowDetails(true);
+    }
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -80,23 +77,22 @@ export function QuoteForm() {
     const fileErrors = validateLeadFiles(uploadFiles);
 
     if (!fieldValidation.ok || Object.keys(fileErrors).length > 0) {
-      const nextErrors = {
+      showErrors({
         ...(!fieldValidation.ok ? fieldValidation.errors : {}),
         ...fileErrors
-      };
-      setErrors(nextErrors);
-      setOpenBlock(getFirstErrorBlock(nextErrors) || "contact");
+      });
       return;
     }
 
     setIsSubmitting(true);
-    setSubmitLabel("Preparing request...");
+    setSubmitLabel("Sending...");
     setErrors({});
 
     try {
       const files = getLeadFiles(uploadFiles);
 
       if (files.length > 0) {
+        setSubmitLabel("Preparing files...");
         const uploadResponse = await fetch("/api/leads/upload-urls", {
           method: "POST",
           headers: {
@@ -121,11 +117,11 @@ export function QuoteForm() {
           !uploadResult.uploadManifest ||
           !uploadResult.uploads
         ) {
-          const nextErrors = uploadResult.errors || {
-            form: "We could not prepare your project files. Please try again."
-          };
-          setErrors(nextErrors);
-          setOpenBlock(getFirstErrorBlock(nextErrors) || "uploads");
+          showErrors(
+            uploadResult.errors || {
+              form: "We could not prepare your project files. Please try again."
+            }
+          );
           return;
         }
 
@@ -136,7 +132,7 @@ export function QuoteForm() {
         formData.set("upload_manifest", uploadResult.uploadManifest);
       }
 
-      setSubmitLabel("Sending request...");
+      setSubmitLabel("Sending...");
       const response = await fetch("/api/leads", {
         method: "POST",
         body: formData
@@ -148,25 +144,22 @@ export function QuoteForm() {
       };
 
       if (!response.ok || !result.ok) {
-        const nextErrors = result.errors || { form: "Something went wrong. Please try again." };
-        setErrors(nextErrors);
-        setOpenBlock(getFirstErrorBlock(nextErrors) || "contact");
+        showErrors(result.errors || { form: "Something went wrong. Please try again." });
         return;
       }
 
       trackEvent("lead_form_submit_success", {
-        project_type: String(formData.get("project_type") || ""),
+        project_type: String(formData.get("project_type") || "Not Sure Yet"),
         city: String(formData.get("city") || "")
       });
       window.location.assign(result.redirectUrl || "/thank-you");
     } catch {
-      setErrors({
+      showErrors({
         form: "We could not upload your project files or send the request. Please try again, submit without files, or call Noble Hardwoods."
       });
-      setOpenBlock("uploads");
     } finally {
       setIsSubmitting(false);
-      setSubmitLabel("Request quote");
+      setSubmitLabel("Get my free estimate");
     }
   }
 
@@ -175,7 +168,7 @@ export function QuoteForm() {
       id="quote-request-form"
       ref={formRef}
       onSubmit={handleSubmit}
-      className="relative mx-auto w-full max-w-full overflow-hidden rounded-md border border-noble-ink/12 bg-white shadow-[0_12px_36px_rgba(60,42,29,0.08)] sm:max-w-xl lg:max-w-none"
+      className={`relative w-full rounded-xl bg-white p-5 text-noble-ink sm:p-7 ${className}`}
       noValidate
     >
       <input type="hidden" name="source_page" value={tracking.sourcePage} />
@@ -189,173 +182,123 @@ export function QuoteForm() {
         <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="border-b border-noble-ink/10 bg-white px-5 py-6 sm:px-8 sm:py-7">
-        <h2 className="text-[1.75rem] font-bold leading-tight text-noble-ink sm:text-[2rem]">
-          Tell us about your floors.
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm font-normal leading-6 text-noble-ink/68">
-          Share a few details so we can prepare a useful first response.
-        </p>
+      {errors.form ? (
+        <div
+          role="alert"
+          className="mb-5 rounded-lg border border-[#9f2d1c]/25 bg-[#fff7f5] px-4 py-3 text-sm font-semibold leading-6 text-[#9f2d1c]"
+        >
+          {errors.form}
+        </div>
+      ) : null}
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Name" name="name" error={errors.first_name} autoComplete="name" />
+        <Field
+          label="Phone"
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          error={errors.phone}
+          autoComplete="tel"
+        />
       </div>
 
-      <div className="divide-y divide-noble-ink/10">
-        {errors.form ? (
-          <div
-            role="alert"
-            className="m-5 rounded-md border border-[#9f2d1c]/25 bg-[#fff7f5] px-4 py-3 text-sm font-semibold leading-6 text-[#9f2d1c] sm:m-6"
-          >
-            {errors.form}
-          </div>
-        ) : null}
+      <fieldset className="mt-5">
+        <legend className={labelClass}>
+          What do you need? <span className="font-normal text-noble-muted">Optional</span>
+        </legend>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {projectChoices.map((choice) => (
+            <label key={choice.value} className="relative">
+              <input type="radio" name="project_type" value={choice.value} className="peer absolute opacity-0" />
+              <span className="inline-flex min-h-10 cursor-pointer items-center rounded-full border border-noble-ink/10 bg-noble-mist px-4 text-sm font-medium transition peer-checked:border-noble-night peer-checked:bg-noble-night peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-noble-ink">
+                {choice.label}
+              </span>
+            </label>
+          ))}
+        </div>
+        <ErrorText message={errors.project_type} />
+      </fieldset>
 
-        <FormBlock
-          id="contact"
-          title="Contact details"
-          text="Where should we follow up?"
-          isOpen={openBlock === "contact"}
-          hasError={Boolean(getFirstErrorBlock(errors) === "contact")}
-          onToggle={() => setOpenBlock(openBlock === "contact" ? "" : "contact")}
+      <div className="mt-5 rounded-lg border border-noble-ink/10">
+        <button
+          type="button"
+          className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left text-sm font-medium text-noble-ink"
+          aria-expanded={showDetails}
+          aria-controls="quote-form-details"
+          onClick={() => setShowDetails((value) => !value)}
         >
+          Add email, city, notes or photos <span className="font-normal text-noble-muted">(optional)</span>
+          <span className={`ml-auto text-xl font-light leading-none transition ${showDetails ? "rotate-45" : ""}`} aria-hidden="true">
+            +
+          </span>
+        </button>
+        <div id="quote-form-details" className={`${showDetails ? "grid" : "hidden"} gap-4 border-t border-noble-ink/10 p-4`}>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="First name" name="first_name" error={errors.first_name} autoComplete="given-name" />
-            <Field label="Last name" name="last_name" error={errors.last_name} autoComplete="family-name" />
-            <Field label="Phone" name="phone" type="tel" error={errors.phone} autoComplete="tel" />
             <Field label="Email" name="email" type="email" error={errors.email} autoComplete="email" />
-            <Field
-              label="City"
-              name="city"
-              error={errors.city}
-              autoComplete="address-level2"
-              className="sm:col-span-2"
-            />
+            <Field label="City" name="city" error={errors.city} autoComplete="address-level2" />
           </div>
-        </FormBlock>
-
-        <FormBlock
-          id="project"
-          title="Project details"
-          text="A rough scope is enough."
-          isOpen={openBlock === "project"}
-          hasError={Boolean(getFirstErrorBlock(errors) === "project")}
-          onToggle={() => setOpenBlock(openBlock === "project" ? "" : "project")}
-        >
-          <div className="grid gap-5">
-            <SelectField label="Project type" name="project_type" error={errors.project_type}>
-              <option value="" disabled>
-                Choose a project type
-              </option>
-              {projectTypeOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </SelectField>
-
-            <ChoiceGroup
-              legend="Approximate floor area"
-              helper="A rough under or over 500 sq ft estimate is enough to start."
-              name="project_size"
-              type="radio"
-              options={projectSizeOptions}
-              error={errors.project_size}
-              columns="sm:grid-cols-3"
-              footer={
-                <a
-                  href="https://www.youtube.com/watch?v=F1QYnVqkeCY"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs font-semibold text-noble-orange-dark underline decoration-noble-orange/30 underline-offset-4 transition hover:text-noble-ink"
-                >
-                  Watch how to measure square footage
-                </a>
-              }
-            />
-
-            <ChoiceGroup
-              legend="Work options"
-              optional
-              name="work_options"
-              type="checkbox"
-              options={workOptionOptions}
-              error={errors.work_options}
-              columns="sm:grid-cols-2 xl:grid-cols-3"
-            />
-
-            <ChoiceGroup
-              legend="Preferred contact method"
-              name="preferred_contact_method"
-              type="radio"
-              options={preferredContactOptions}
-              defaultValue="Either"
-              error={errors.preferred_contact_method}
-              columns="sm:grid-cols-3"
-            />
-          </div>
-        </FormBlock>
-
-        <FormBlock
-          id="notes"
-          title="Project notes"
-          text="Rooms, condition, and timing."
-          isOpen={openBlock === "notes"}
-          hasError={Boolean(getFirstErrorBlock(errors) === "notes")}
-          onToggle={() => setOpenBlock(openBlock === "notes" ? "" : "notes")}
-        >
           <label className="grid gap-2">
-            <span className={labelClass}>Message</span>
+            <span className={labelClass}>Notes</span>
             <textarea
               name="message"
-              rows={5}
+              rows={3}
               maxLength={2000}
-              placeholder="Example: refinishing living room and hallway, a few pet stains near the back door, hoping to start this fall."
-              className={`${fieldClass} min-h-40 py-4`}
+              placeholder="Rooms, rough square footage, condition, timing"
+              className={`${fieldClass} py-3`}
               aria-invalid={Boolean(errors.message)}
             />
             <ErrorText message={errors.message} />
           </label>
-        </FormBlock>
-
-        <FormBlock
-          id="uploads"
-          title="Photos and video"
-          text="Optional, but helpful."
-          isOpen={openBlock === "uploads"}
-          hasError={Boolean(getFirstErrorBlock(errors) === "uploads")}
-          onToggle={() => setOpenBlock(openBlock === "uploads" ? "" : "uploads")}
-        >
-          <div className="grid gap-4 lg:grid-cols-2">
+          <fieldset>
+            <legend className={labelClass}>Best way to reach you</legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {preferredContactOptions.map((option) => (
+                <label key={option} className="relative">
+                  <input
+                    type="radio"
+                    name="preferred_contact_method"
+                    value={option}
+                    defaultChecked={option === "Phone"}
+                    className="peer absolute opacity-0"
+                  />
+                  <span className="inline-flex min-h-10 cursor-pointer items-center rounded-full border border-noble-ink/10 bg-noble-mist px-4 text-sm font-medium transition peer-checked:border-noble-night peer-checked:bg-noble-night peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-noble-ink">
+                    {option}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="grid gap-4 sm:grid-cols-2">
             <UploadField
               label="Photos"
               name="photos"
               accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
               multiple
-              helper="Upload up to 12 photos. JPG, PNG, WebP, HEIC, or HEIF. Max 8 MB each."
+              helper="Up to 12 photos, 8 MB each."
               error={errors.photos}
             />
             <UploadField
               label="Short video"
               name="videos"
               accept="video/mp4,video/quicktime,video/webm"
-              helper="Upload one short MP4, MOV, or WebM video. Max 25 MB."
+              helper="One video, up to 25 MB."
               error={errors.videos}
             />
           </div>
-        </FormBlock>
-
-        <div className="bg-white p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6">
-          <p className="max-w-md text-xs font-normal leading-5 text-noble-ink/68">
-            Your details are used only to follow up about this project.
-          </p>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-noble-orange px-6 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(239,95,61,0.18)] transition duration-200 hover:bg-noble-orange-dark active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 sm:mt-0 sm:w-auto"
-          >
-            {isSubmitting ? submitLabel : "Request quote"}
-            <ArrowMark className="ml-4" />
-          </button>
         </div>
       </div>
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="mt-6 inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-full bg-noble-tiger px-6 text-base font-semibold text-noble-ink transition duration-200 hover:bg-noble-tiger-light disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {isSubmitting ? submitLabel : "Get my free estimate"}
+      </button>
+      <p className="mt-3 text-center text-[0.8rem] leading-5 text-noble-muted">
+        No email or photos needed. We&rsquo;ll call or text to set up your estimate.
+      </p>
     </form>
   );
 }
@@ -395,169 +338,29 @@ async function uploadProjectFiles(
   }
 }
 
-type FormBlockProps = {
-  id: FormBlockId;
-  title: string;
-  text?: string;
-  children: ReactNode;
-  isOpen: boolean;
-  hasError: boolean;
-  onToggle: () => void;
-};
-
-function FormBlock({ id, title, text, children, isOpen, hasError, onToggle }: FormBlockProps) {
-  return (
-    <section
-      className={`bg-white md:grid md:grid-cols-[9.5rem_minmax(0,1fr)] md:gap-8 md:p-8 ${
-        hasError ? "bg-[#fff7f5] shadow-[inset_3px_0_0_#9f2d1c] md:bg-white" : ""
-      }`}
-    >
-      <button
-        type="button"
-        className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-noble-orange md:hidden"
-        aria-expanded={isOpen}
-        aria-controls={`quote-form-${id}`}
-        onClick={onToggle}
-      >
-        <span className="min-w-0">
-          <span className="block text-base font-semibold leading-tight text-noble-ink">{title}</span>
-        </span>
-        <span
-          className={`size-8 shrink-0 rounded-md border border-noble-ink/12 bg-[#faf9f7] ${
-            isOpen ? "bg-noble-orange/[0.07]" : ""
-          }`}
-          aria-hidden="true"
-        >
-          <span
-            className={`mx-auto block size-2.5 border-b-2 border-r-2 border-noble-ink/55 ${
-              isOpen ? "mt-3.5 rotate-[225deg]" : "mt-2.5 rotate-45"
-            }`}
-          />
-        </span>
-      </button>
-
-      <div className="hidden md:block">
-        <h3 className="text-base font-semibold leading-tight text-noble-ink">{title}</h3>
-        {text ? <p className="mt-2 text-xs font-normal leading-5 text-noble-ink/52">{text}</p> : null}
-      </div>
-
-      <div
-        id={`quote-form-${id}`}
-        className={`${isOpen ? "grid" : "hidden"} min-w-0 gap-5 border-t border-noble-ink/10 bg-[#fcfbf9] px-5 py-6 md:grid md:border-t-0 md:bg-white md:p-0`}
-      >
-        {children}
-      </div>
-    </section>
-  );
-}
-
 type FieldProps = {
   label: string;
   name: string;
   type?: string;
+  inputMode?: "tel" | "email" | "text";
   error?: string;
   autoComplete?: string;
-  className?: string;
 };
 
-function Field({ label, name, type = "text", error, autoComplete, className = "" }: FieldProps) {
+function Field({ label, name, type = "text", inputMode, error, autoComplete }: FieldProps) {
   return (
-    <label className={`grid gap-2 ${className}`}>
+    <label className="grid gap-2">
       <span className={labelClass}>{label}</span>
       <input
         name={name}
         type={type}
+        inputMode={inputMode}
         autoComplete={autoComplete}
         className={fieldClass}
         aria-invalid={Boolean(error)}
       />
       <ErrorText message={error} />
     </label>
-  );
-}
-
-type SelectFieldProps = {
-  label: string;
-  name: string;
-  error?: string;
-  children: ReactNode;
-};
-
-function SelectField({ label, name, error, children }: SelectFieldProps) {
-  return (
-    <label className="grid gap-2">
-      <span className={labelClass}>{label}</span>
-      <select
-        name={name}
-        defaultValue=""
-        className={`${fieldClass} appearance-none bg-[linear-gradient(45deg,transparent_50%,#1b1917_50%),linear-gradient(135deg,#1b1917_50%,transparent_50%)] bg-[length:6px_6px,6px_6px] bg-[position:calc(100%-24px)_50%,calc(100%-18px)_50%] bg-no-repeat pr-12`}
-        aria-invalid={Boolean(error)}
-      >
-        {children}
-      </select>
-      <ErrorText message={error} />
-    </label>
-  );
-}
-
-type ChoiceGroupProps = {
-  legend: string;
-  optional?: boolean;
-  helper?: string;
-  footer?: ReactNode;
-  name: string;
-  type: "radio" | "checkbox";
-  options: readonly string[];
-  defaultValue?: string;
-  error?: string;
-  columns: string;
-};
-
-function ChoiceGroup({
-  legend,
-  optional,
-  helper,
-  footer,
-  name,
-  type,
-  options,
-  defaultValue,
-  error,
-  columns
-}: ChoiceGroupProps) {
-  return (
-    <fieldset className="grid gap-3.5">
-      <div className="grid gap-1.5">
-        <legend className={labelClass}>
-          {legend}
-          {optional ? <span className="font-medium text-noble-ink/48"> (optional)</span> : null}
-        </legend>
-        {helper || footer ? (
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            {helper ? <p className={helperClass}>{helper}</p> : <span />}
-            {footer}
-          </div>
-        ) : null}
-      </div>
-      <div className={`grid gap-2 ${columns}`}>
-        {options.map((option) => (
-          <label
-            key={option}
-            className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border border-noble-ink/12 bg-white px-3.5 text-sm font-medium text-noble-ink shadow-[0_1px_2px_rgba(27,25,23,0.03)] transition duration-200 hover:border-noble-orange/45 hover:bg-noble-orange/[0.025] has-[:checked]:border-noble-orange has-[:checked]:bg-noble-orange/[0.07] has-[:checked]:ring-1 has-[:checked]:ring-noble-orange/20"
-          >
-            <input
-              type={type}
-              name={name}
-              value={option}
-              defaultChecked={defaultValue === option}
-              className="size-4 shrink-0 accent-noble-orange"
-            />
-            <span>{option}</span>
-          </label>
-        ))}
-      </div>
-      <ErrorText message={error} />
-    </fieldset>
   );
 }
 
@@ -573,24 +376,22 @@ type UploadFieldProps = {
 function UploadField({ label, name, accept, multiple, helper, error }: UploadFieldProps) {
   return (
     <label className="grid gap-2">
-      <span className={labelClass}>
-        {label} <span className="font-medium text-noble-ink/48">(optional)</span>
-      </span>
+      <span className={labelClass}>{label}</span>
       <input
         name={name}
         type="file"
         accept={accept}
         multiple={multiple}
-        className="w-full cursor-pointer rounded-md border border-dashed border-noble-ink/20 bg-[#fcfbf9] px-3 py-4 text-xs font-normal text-noble-ink/60 outline-none transition duration-200 file:mr-3 file:rounded-md file:border file:border-noble-ink/12 file:bg-white file:px-3.5 file:py-2.5 file:text-sm file:font-semibold file:text-noble-ink hover:border-noble-orange/45 hover:bg-noble-orange/[0.025] focus:border-noble-orange focus:bg-white focus:ring-[3px] focus:ring-noble-orange/12"
+        className="w-full cursor-pointer rounded-lg border border-dashed border-noble-ink/20 bg-noble-mist px-3 py-3 text-xs text-noble-muted file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-3.5 file:py-2 file:text-sm file:font-medium file:text-noble-ink"
         aria-invalid={Boolean(error)}
       />
-      <p className={helperClass}>{helper}</p>
+      <span className="text-xs leading-5 text-noble-muted">{helper}</span>
       <ErrorText message={error} />
     </label>
   );
 }
 
-function ErrorText({ message }: { message?: string }) {
+function ErrorText({ message }: { message?: string }): ReactNode {
   if (!message) return null;
 
   return <span className={errorClass}>{message}</span>;

@@ -100,7 +100,7 @@ export default function ZeraServicesPage() {
             </p>
             <a
               href={business.zeraPhoneHref}
-              className="mt-8 inline-flex min-h-14 w-full items-center justify-between border border-white/28 px-5 text-base font-bold text-white transition hover:border-noble-orange hover:bg-noble-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-noble-orange"
+              className="mt-8 inline-flex rounded-full min-h-14 w-full items-center justify-between border border-white/28 px-5 text-base font-bold text-noble-ink transition hover:border-noble-orange hover:bg-noble-tiger focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-noble-orange"
             >
               {business.zeraPhone}
               <ArrowMark />
@@ -149,7 +149,7 @@ export default function ZeraServicesPage() {
           </div>
           <Link
             href={business.zeraPhoneHref}
-            className="inline-flex min-h-14 items-center justify-center bg-noble-orange px-7 text-base font-bold text-white transition hover:-translate-y-0.5 hover:bg-noble-orange-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:min-h-16 sm:px-8"
+            className="inline-flex rounded-full min-h-14 items-center justify-center bg-noble-tiger px-7 text-base font-bold text-noble-ink transition hover:-translate-y-0.5 hover:bg-noble-tiger-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:min-h-16 sm:px-8"
           >
             Call {business.zeraPhone} <ArrowMark className="ml-5" />
           </Link>

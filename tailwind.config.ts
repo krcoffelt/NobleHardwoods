@@ -10,9 +10,9 @@ const config: Config = {
     extend: {
       colors: {
         cream: {
-          50: "#fffdf8",
-          100: "#fbf5e8",
-          200: "#efe0c7"
+          50: "#ffffff",
+          100: "#f6f6f7",
+          200: "#ebebee"
         },
         charcoal: {
           800: "#262320",
@@ -26,8 +26,14 @@ const config: Config = {
         noble: {
           orange: "#bd4023",
           "orange-dark": "#a3331b",
-          ink: "#1b1917",
-          mist: "#f7f4ef"
+          ink: "#101014",
+          mist: "#f6f6f7",
+          tiger: "#eb6641",
+          "tiger-light": "#f27a57",
+          night: "#131216",
+          "night-2": "#1d1c21",
+          slate: "#3d3d47",
+          muted: "#6e6c74"
         },
         brass: {
           400: "#c99a4e",
@@ -37,6 +43,7 @@ const config: Config = {
       fontFamily: {
         serif: ["Georgia", "Cambria", "Times New Roman", "serif"],
         sans: [
+          "var(--font-manrope)",
           "Helvetica Neue",
           "Helvetica",
           "Arial",

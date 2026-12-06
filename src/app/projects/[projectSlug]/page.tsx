@@ -115,7 +115,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/contact"
-                className="inline-flex min-h-14 items-center justify-center bg-noble-orange px-8 text-sm font-extrabold text-white transition hover:bg-noble-orange-dark"
+                className="inline-flex rounded-full min-h-14 items-center justify-center bg-noble-tiger px-8 text-sm font-extrabold text-noble-ink transition hover:bg-noble-tiger-dark"
               >
                 Start a similar project <ArrowMark className="ml-4" />
               </Link>
@@ -161,7 +161,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      <section className="border-y border-noble-ink/10 bg-[#f3eadc] py-20 sm:py-24">
+      <section className="border-y border-noble-ink/10 bg-noble-mist py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-black uppercase tracking-[0.16em] text-noble-orange">

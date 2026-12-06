@@ -75,7 +75,7 @@ export function StainGallerySelector() {
                 key={option}
                 className="group relative min-w-0 border-white/12 first:border-r"
               >
-                <div className="relative aspect-square overflow-hidden bg-[#2c2926]">
+                <div className="relative aspect-square overflow-hidden bg-noble-night">
                   <Image
                     src={getDurasealStainImage(selectedStain.slug, option)}
                     alt={`${selectedStain.name} DuraSeal stain shown on ${option}`}
