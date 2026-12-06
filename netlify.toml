@@ -4,6 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  NEXT_PUBLIC_USE_NETLIFY_FORMS = "true"
 
 [dev]
   command = "npm run dev"
