@@ -40,11 +40,14 @@ export type LeadUploadMetadata = {
   kind: LeadUploadKind;
 };
 
+// Netlify Forms accepts one file per field and 8 MB per submission, so photos are
+// capped at four (photo_1..photo_4) with room left for the text fields.
 export const leadUploadLimits = {
-  maxPhotos: 12,
-  maxVideos: 1,
-  maxPhotoSize: 8 * 1024 * 1024,
-  maxVideoSize: 25 * 1024 * 1024
+  maxPhotos: 4,
+  maxVideos: 0,
+  maxPhotoSize: 7.5 * 1024 * 1024,
+  maxVideoSize: 0,
+  maxTotalSize: 7.5 * 1024 * 1024
 } as const;
 
 export const allowedPhotoTypes = [
@@ -217,13 +220,18 @@ export function validateLeadUploadMetadata(files: LeadUploadMetadata[]) {
       break;
     }
     if (file.size > leadUploadLimits.maxPhotoSize) {
-      errors.photos = "Each photo must be 8 MB or smaller.";
+      errors.photos = "Each photo must be 7.5 MB or smaller.";
       break;
     }
   }
 
+  const totalSize = files.reduce((sum, file) => sum + (Number.isFinite(file.size) ? file.size : 0), 0);
+  if (!errors.photos && totalSize > leadUploadLimits.maxTotalSize) {
+    errors.photos = "Photos must add up to 7.5 MB or less. Try fewer or smaller photos.";
+  }
+
   if (videos.length > leadUploadLimits.maxVideos) {
-    errors.videos = `Upload up to ${leadUploadLimits.maxVideos} video.`;
+    errors.videos = "Video uploads are not supported. Please send photos instead.";
   }
 
   for (const file of videos) {
