@@ -1,8 +1,6 @@
-import { createHash } from "node:crypto";
+import { sendLeadEmails } from "../../src/lib/email";
 import { validateLeadFields } from "../../src/lib/lead";
-import { verifyLeadUploadManifest, type PendingLeadUpload } from "../../src/lib/leadUploadManifest";
 import { quoteFormName } from "../../src/lib/quoteForm";
-import { saveQuoteLead } from "../../src/lib/saveQuoteLead";
 
 type SubmissionEvent = {
   payload?: {
@@ -12,8 +10,8 @@ type SubmissionEvent = {
   };
 };
 
-// This event function is invoked by Netlify after a form submission is verified.
-// The event filename provides the Netlify submission ID for deduplication.
+// Netlify invokes this function after a form submission is verified (spam is filtered
+// out first). Netlify Forms stores the lead and its photos; this only sends the emails.
 export default async function handleSubmission(request: Request) {
   const { payload } = (await request.json()) as SubmissionEvent;
   if (payload?.form_name !== quoteFormName) return new Response(null, { status: 204 });
@@ -22,8 +20,20 @@ export default async function handleSubmission(request: Request) {
   }
 
   const fields = new FormData();
+  const fileReferences: string[] = [];
+
   for (const [name, value] of Object.entries(payload.data)) {
-    if (typeof value === "string") fields.append(name, value);
+    if (typeof value === "string") {
+      if (/^photo_\d+$/.test(name)) {
+        if (value.startsWith("http")) fileReferences.push(value);
+      } else {
+        fields.append(name, value);
+      }
+    } else if (value && typeof value === "object" && "url" in value) {
+      // File fields arrive as { filename, size, type, url }.
+      const url = (value as { url?: unknown }).url;
+      if (typeof url === "string" && url) fileReferences.push(url);
+    }
   }
 
   if (fields.get("company")) return new Response(null, { status: 204 });
@@ -34,26 +44,12 @@ export default async function handleSubmission(request: Request) {
     return new Response(null, { status: 204 });
   }
 
-  let pendingUploads: PendingLeadUpload[] = [];
-  const token = fields.get("upload_manifest");
-  if (typeof token === "string" && token) {
-    const manifest = verifyLeadUploadManifest(token);
-    if (manifest.ok) {
-      pendingUploads = manifest.uploads;
-    } else {
-      console.warn("Netlify quote upload authorization failed", payload.id, manifest.error);
-    }
+  try {
+    await sendLeadEmails({ lead: result.data, leadId: payload.id, fileReferences });
+  } catch (error) {
+    // The submission is already saved in Netlify Forms, so log and move on.
+    console.error(`Quote ${payload.id} is saved in Netlify Forms, but email failed`, error);
   }
 
-  const hash = createHash("sha256").update(`netlify:quote:${payload.id}`).digest("hex");
-  const id = [
-    hash.slice(0, 8),
-    hash.slice(8, 12),
-    hash.slice(12, 16),
-    hash.slice(16, 20),
-    hash.slice(20, 32)
-  ].join("-");
-
-  await saveQuoteLead({ id, lead: result.data, pendingUploads });
   return new Response(null, { status: 204 });
 }

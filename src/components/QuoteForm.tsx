@@ -3,9 +3,7 @@
 import type { FormEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import {
-  getLeadFiles,
   getLeadUploadFiles,
-  getLeadUploadMetadata,
   preferredContactOptions,
   validateLeadFields,
   validateLeadFiles
@@ -14,10 +12,6 @@ import { quoteFormName } from "@/lib/quoteForm";
 import { trackEvent } from "./Tracking";
 
 type FormErrors = Record<string, string>;
-type PreparedUpload = {
-  path: string;
-  token: string;
-};
 
 const projectChoices = [
   { value: "Hardwood Floor Refinishing", label: "Refinishing" },
@@ -28,8 +22,10 @@ const projectChoices = [
   { value: "Not Sure Yet", label: "Not sure" }
 ] as const;
 
-const detailFields = ["email", "city", "message", "photos", "videos", "preferred_contact_method"];
-const useNetlifyForms = process.env.NEXT_PUBLIC_USE_NETLIFY_FORMS === "true";
+const detailFields = ["email", "city", "message", "photos", "preferred_contact_method"];
+
+// Netlify Forms only recognizes posts to a static file it scanned at deploy time.
+const netlifyFormPath = "/__forms.html";
 
 const fieldClass =
   "min-h-[3.25rem] w-full rounded-lg border border-noble-ink/10 bg-noble-mist px-4 text-base text-noble-ink outline-none transition duration-200 placeholder:text-noble-ink/40 hover:border-noble-ink/20 focus:border-noble-ink focus:bg-white";
@@ -46,8 +42,7 @@ export function QuoteForm({ className = "" }: { className?: string }) {
     sourcePage: "",
     utmSource: "",
     utmMedium: "",
-    utmCampaign: "",
-    startedAt: ""
+    utmCampaign: ""
   });
 
   useEffect(() => {
@@ -56,8 +51,7 @@ export function QuoteForm({ className = "" }: { className?: string }) {
       sourcePage: `${url.pathname}${url.search}`,
       utmSource: url.searchParams.get("utm_source") || "",
       utmMedium: url.searchParams.get("utm_medium") || "",
-      utmCampaign: url.searchParams.get("utm_campaign") || "",
-      startedAt: String(Date.now())
+      utmCampaign: url.searchParams.get("utm_campaign") || ""
     });
   }, []);
 
@@ -91,85 +85,39 @@ export function QuoteForm({ className = "" }: { className?: string }) {
     setErrors({});
 
     try {
-      const files = getLeadFiles(uploadFiles);
-
-      if (files.length > 0) {
-        setSubmitLabel("Preparing files...");
-        const uploadResponse = await fetch("/api/leads/upload-urls", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            files: getLeadUploadMetadata(uploadFiles)
-          })
-        });
-        const uploadResult = (await uploadResponse.json()) as {
-          ok?: boolean;
-          bucket?: string;
-          uploads?: PreparedUpload[];
-          uploadManifest?: string;
-          errors?: FormErrors;
-        };
-
-        if (
-          !uploadResponse.ok ||
-          !uploadResult.ok ||
-          !uploadResult.bucket ||
-          !uploadResult.uploadManifest ||
-          !uploadResult.uploads
-        ) {
-          showErrors(
-            uploadResult.errors || {
-              form: "We could not prepare your project files. Please try again."
-            }
-          );
-          return;
-        }
-
-        setSubmitLabel("Uploading files...");
-        await uploadProjectFiles(files, uploadResult.uploads, uploadResult.bucket);
-        formData.set("upload_manifest", uploadResult.uploadManifest);
-      }
-
+      const photos = uploadFiles.photos;
       formData.delete("photos");
-      formData.delete("videos");
-      setSubmitLabel("Sending...");
-      let redirectUrl = "/thank-you";
+      formData.set("form-name", quoteFormName);
 
-      if (useNetlifyForms) {
-        formData.delete("started_at");
+      let response: Response;
+
+      if (photos.length > 0) {
+        // Netlify Forms takes one file per field, so photos go in photo_1..photo_4.
+        setSubmitLabel("Uploading photos...");
+        photos.forEach((photo, index) => formData.append(`photo_${index + 1}`, photo));
+        response = await fetch(netlifyFormPath, { method: "POST", body: formData });
+      } else {
         const body = new URLSearchParams();
         for (const [name, value] of formData) {
           if (typeof value === "string") body.append(name, value);
         }
-
-        const response = await fetch("/__forms.html", { method: "POST", body });
-        if (!response.ok) throw new Error("Netlify could not accept the quote request.");
-      } else {
-        const response = await fetch("/api/leads", { method: "POST", body: formData });
-        const result = (await response.json()) as {
-          ok?: boolean;
-          redirectUrl?: string;
-          errors?: FormErrors;
-        };
-
-        if (!response.ok || !result.ok) {
-          showErrors(result.errors || { form: "Something went wrong. Please try again." });
-          return;
-        }
-
-        redirectUrl = result.redirectUrl || redirectUrl;
+        response = await fetch(netlifyFormPath, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        });
       }
+
+      if (!response.ok) throw new Error("Netlify could not accept the quote request.");
 
       trackEvent("lead_form_submit_success", {
         project_type: String(formData.get("project_type") || "Not Sure Yet"),
         city: String(formData.get("city") || "")
       });
-      window.location.assign(redirectUrl);
+      window.location.assign("/thank-you");
     } catch {
       showErrors({
-        form: "We could not upload your project files or send the request. Please try again, submit without files, or call Noble Hardwoods."
+        form: "We could not send your request. Please try again, send it without photos, or call Noble Hardwoods."
       });
     } finally {
       setIsSubmitting(false);
@@ -187,12 +135,11 @@ export function QuoteForm({ className = "" }: { className?: string }) {
       className={`relative w-full rounded-xl bg-white p-5 text-noble-ink sm:p-7 ${className}`}
       noValidate
     >
-      {useNetlifyForms && <input type="hidden" name="form-name" value={quoteFormName} />}
+      <input type="hidden" name="form-name" value={quoteFormName} />
       <input type="hidden" name="source_page" value={tracking.sourcePage} />
       <input type="hidden" name="utm_source" value={tracking.utmSource} />
       <input type="hidden" name="utm_medium" value={tracking.utmMedium} />
       <input type="hidden" name="utm_campaign" value={tracking.utmCampaign} />
-      <input type="hidden" name="started_at" value={tracking.startedAt} />
 
       <div className="absolute -left-[9999px] top-auto size-px overflow-hidden" aria-hidden="true">
         <label htmlFor="company">Company</label>
@@ -286,23 +233,14 @@ export function QuoteForm({ className = "" }: { className?: string }) {
               ))}
             </div>
           </fieldset>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <UploadField
-              label="Photos"
-              name="photos"
-              accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
-              multiple
-              helper="Up to 12 photos, 8 MB each."
-              error={errors.photos}
-            />
-            <UploadField
-              label="Short video"
-              name="videos"
-              accept="video/mp4,video/quicktime,video/webm"
-              helper="One video, up to 25 MB."
-              error={errors.videos}
-            />
-          </div>
+          <UploadField
+            label="Photos"
+            name="photos"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+            multiple
+            helper="Up to 4 photos, 7.5 MB total."
+            error={errors.photos}
+          />
         </div>
       </div>
 
@@ -318,41 +256,6 @@ export function QuoteForm({ className = "" }: { className?: string }) {
       </p>
     </form>
   );
-}
-
-async function uploadProjectFiles(
-  files: File[],
-  uploads: PreparedUpload[],
-  bucket: string
-) {
-  if (files.length !== uploads.length) {
-    throw new Error("Project file upload preparation did not match the selected files.");
-  }
-
-  const { createClient } = await import("@/utils/supabase/client");
-  const supabase = createClient();
-  const batchSize = 3;
-
-  for (let index = 0; index < files.length; index += batchSize) {
-    const fileBatch = files.slice(index, index + batchSize);
-    const uploadBatch = uploads.slice(index, index + batchSize);
-
-    await Promise.all(
-      fileBatch.map(async (file, batchIndex) => {
-        const upload = uploadBatch[batchIndex];
-        const { error } = await supabase.storage
-          .from(bucket)
-          .uploadToSignedUrl(upload.path, upload.token, file, {
-            contentType: file.type,
-            cacheControl: "3600"
-          });
-
-        if (error) {
-          throw new Error(error.message);
-        }
-      })
-    );
-  }
 }
 
 type FieldProps = {

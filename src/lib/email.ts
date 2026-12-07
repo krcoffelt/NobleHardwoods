@@ -20,9 +20,12 @@ export async function sendLeadEmails({
 }: LeadEmailPayload): Promise<LeadEmailResult> {
   const resendApiKey = process.env.RESEND_API_KEY;
   const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const internalToEmail =
-    process.env.RESEND_INTERNAL_TO_EMAIL || "noblehardwoodskcmo@gmail.com";
-  const internalCcEmail = process.env.RESEND_INTERNAL_CC_EMAIL?.trim();
+  // Each setting may be one address or a comma-separated list.
+  const internalTo = parseEmailList(process.env.RESEND_INTERNAL_TO_EMAIL);
+  const internalToEmails = internalTo.length > 0 ? internalTo : ["noblehardwoodskcmo@gmail.com"];
+  const internalCcEmails = parseEmailList(process.env.RESEND_INTERNAL_CC_EMAIL).filter(
+    (email) => !internalToEmails.some((to) => to.toLowerCase() === email.toLowerCase())
+  );
 
   if (!resendApiKey || !fromEmail) {
     throw new Error("Resend server configuration is missing.");
@@ -46,10 +49,8 @@ export async function sendLeadEmails({
       : Promise.resolve(null),
     resend.emails.send({
       from: fromEmail,
-      to: internalToEmail,
-      ...(internalCcEmail && internalCcEmail.toLowerCase() !== internalToEmail.toLowerCase()
-        ? { cc: internalCcEmail }
-        : {}),
+      to: internalToEmails,
+      ...(internalCcEmails.length > 0 ? { cc: internalCcEmails } : {}),
       ...(lead.email ? { replyTo: lead.email } : {}),
       subject: `New Website Lead: ${lead.projectType} in ${location}`,
       html: internalEmailHtml({ lead, leadId, fullName, fileReferences })
@@ -106,13 +107,13 @@ function internalEmailHtml({
       ? `<ul>${fileReferences
           .map(
             (file, index) =>
-              `<li><a href="${escapeHtml(file)}" style="color:#ef5f3d;font-weight:700;">Project file ${index + 1}</a></li>`
+              `<li><a href="${escapeHtml(file)}" style="color:#ef5f3d;font-weight:700;">Photo ${index + 1}</a></li>`
           )
           .join("")}</ul>`
-      : "<p>No project files uploaded.</p>";
+      : "<p>No photos uploaded.</p>";
 
   return emailLayout(`
-    <p><strong>New lead ID:</strong> ${escapeHtml(leadId)}</p>
+    <p><strong>Netlify submission ID:</strong> ${escapeHtml(leadId)}</p>
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:24px 0;">
       ${row("Name", fullName)}
       ${row("Phone", lead.phone)}
@@ -160,4 +161,11 @@ function escapeHtml(value: string) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+function parseEmailList(value: string | undefined) {
+  return (value || "")
+    .split(",")
+    .map((email) => email.trim())
+    .filter(Boolean);
 }
