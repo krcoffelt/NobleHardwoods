@@ -39,6 +39,7 @@ export async function saveQuoteLead({ id, lead, pendingUploads }: QuoteLead) {
       message: lead.message,
       preferred_contact_method: lead.preferredContactMethod,
       source_page: lead.sourcePage,
+      ...(lead.landingPage && { notes: `Landing page: ${lead.landingPage}` }),
       utm_source: lead.utmSource,
       utm_medium: lead.utmMedium,
       utm_campaign: lead.utmCampaign,

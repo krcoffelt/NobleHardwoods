@@ -62,10 +62,11 @@ export function StainGallerySelector() {
               </p>
             </div>
             <Link
-              href="/contact"
+              href={`/contact?stain=${selectedStain.slug}#quote-request-form`}
+              data-placement="stain_selector"
               className="mt-8 inline-flex w-fit items-center gap-3 text-sm font-bold uppercase text-white transition hover:text-noble-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-noble-orange"
             >
-              Ask about this color <ArrowMark />
+              Get a Kansas City estimate for this color <ArrowMark />
             </Link>
           </div>
 

@@ -44,6 +44,7 @@ export function MobileStickyCTA() {
 
   return (
     <div
+      data-placement="mobile_sticky"
       aria-hidden={!hasPassedHero}
       className={`fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 rounded-full bg-noble-night/95 p-1.5 shadow-[0_18px_40px_-12px_rgba(16,16,20,0.55)] backdrop-blur-xl transition duration-300 ease-out motion-reduce:transition-none sm:hidden ${
         hasPassedHero

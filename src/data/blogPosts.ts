@@ -413,6 +413,10 @@ export const blogPosts: BlogPost[] = [
           {
             label: "See Noble's Kansas City refinishing service",
             href: "/hardwood-floor-refinishing-kansas-city"
+          },
+          {
+            label: "Request a free in-home refinishing estimate",
+            href: "/contact#quote-request-form"
           }
         ]
       },

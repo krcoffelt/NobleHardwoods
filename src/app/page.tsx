@@ -191,7 +191,7 @@ export default function Home() {
       {/* Hero */}
       <section className="bg-noble-night px-3 pb-3 text-white">
         <div className="mx-auto grid max-w-[96rem] gap-6 lg:min-h-[calc(100svh-5.75rem)] lg:grid-cols-[0.88fr_1fr]">
-          <div className="hero-enter-copy flex flex-col px-2 pb-4 pt-10 sm:px-8 sm:pt-16 lg:pl-11 lg:pt-0">
+          <div data-placement="hero" className="hero-enter-copy flex flex-col px-2 pb-4 pt-10 sm:px-8 sm:pt-16 lg:pl-11 lg:pt-0">
             <div className="my-auto">
               <h1 className="max-w-[12em] text-[2.5rem] font-medium leading-[1.12] tracking-[-0.03em] min-[390px]:text-[2.75rem] sm:text-[3.4rem] xl:text-[3.65rem]">
                 Kansas City hardwood floor refinishing &amp; installation

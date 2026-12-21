@@ -1,3 +1,5 @@
+import { durasealStains } from "../data/stains";
+
 export const projectTypeOptions = [
   "Hardwood Floor Refinishing",
   "Hardwood Floor Installation",
@@ -69,6 +71,7 @@ export type LeadInput = {
   message: string;
   preferredContactMethod: PreferredContactMethod;
   sourcePage: string;
+  landingPage: string;
   utmSource: string;
   utmMedium: string;
   utmCampaign: string;
@@ -94,9 +97,17 @@ export function validateLeadFields(formData: FormData): LeadValidationResult {
     .getAll("work_options")
     .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
     .map((value) => value.trim());
-  const message = getText(formData, "message");
+  const rawMessage = getText(formData, "message");
+  const slug = getText(formData, "stain");
+  const stain = durasealStains.find((item) => item.slug === slug);
+  const prefix = stain ? `Stain to discuss: DuraSeal ${stain.name}.` : "";
+  const notes = prefix && rawMessage.startsWith(prefix)
+    ? rawMessage.slice(prefix.length).trim()
+    : rawMessage;
+  const message = [prefix, notes].filter(Boolean).join(" ");
   const preferredContactMethod = getText(formData, "preferred_contact_method") || "Phone";
-  const sourcePage = getText(formData, "source_page");
+  const sourcePage = getPagePath(formData, "source_page");
+  const landingPage = getPagePath(formData, "landing_page");
   const utmSource = getText(formData, "utm_source");
   const utmMedium = getText(formData, "utm_medium");
   const utmCampaign = getText(formData, "utm_campaign");
@@ -115,7 +126,7 @@ export function validateLeadFields(formData: FormData): LeadValidationResult {
   if (!isPreferredContactMethod(preferredContactMethod)) {
     errors.preferred_contact_method = "Choose how you would like us to follow up.";
   }
-  if (message.length > 2000) errors.message = "Message must be 2,000 characters or less.";
+  if (message.length > 2000) errors.message = "Shorten the notes to fit 2,000 characters including your stain choice.";
 
   if (Object.keys(errors).length > 0) {
     return { ok: false, errors };
@@ -135,11 +146,17 @@ export function validateLeadFields(formData: FormData): LeadValidationResult {
       message,
       preferredContactMethod: preferredContactMethod as PreferredContactMethod,
       sourcePage,
+      landingPage,
       utmSource,
       utmMedium,
       utmCampaign
     }
   };
+}
+
+function getPagePath(form: FormData, field: string) {
+  const path = getText(form, field).split(/[?#]/)[0];
+  return /^\/(?!\/)[a-z0-9/-]{0,240}$/i.test(path) ? path : "";
 }
 
 export type LeadUploadFiles = {

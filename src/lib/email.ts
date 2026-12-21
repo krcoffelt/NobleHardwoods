@@ -123,7 +123,8 @@ function internalEmailHtml({
       ${row("Work options", lead.workOptions.length > 0 ? lead.workOptions.join(", ") : "None selected")}
       ${row("Preferred contact", lead.preferredContactMethod)}
       ${row("Message", lead.message || "No message provided.")}
-      ${row("Source page", lead.sourcePage || "Not captured")}
+      ${row("Landing page", lead.landingPage || "Not captured")}
+      ${row("Quote form page", lead.sourcePage || "Not captured")}
       ${row("UTM source", lead.utmSource || "Not captured")}
       ${row("UTM medium", lead.utmMedium || "Not captured")}
       ${row("UTM campaign", lead.utmCampaign || "Not captured")}

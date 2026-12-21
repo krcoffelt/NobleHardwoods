@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { currentVisit, linkEvent } from "@/lib/attribution";
 
 type TrackingWindow = Window & {
   dataLayer?: unknown[];
@@ -28,19 +30,9 @@ export function AnalyticsScripts() {
         </Script>
       ) : null}
 
-      {gaId ? (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-          <Script id="ga-loader" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${gaId}');
-            `}
-          </Script>
-        </>
-      ) : null}
+      {!gtmId && (
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+      )}
 
       {clarityId ? (
         <Script id="clarity-loader" strategy="afterInteractive">
@@ -57,52 +49,123 @@ export function AnalyticsScripts() {
   );
 }
 
+// Queue commands even when the Google script is still loading. If a GTM
+// container is configured it owns delivery instead of firing a second tag.
+let configured = false;
+function googleTag() {
+  const target = window as TrackingWindow;
+  target.dataLayer ??= [];
+  target.gtag ??= function () {
+    // The Google command queue expects an Arguments object.
+    // eslint-disable-next-line prefer-rest-params
+    target.dataLayer!.push(arguments);
+  };
+  if (!configured) {
+    const visit = currentVisit();
+    const page = new URL(location.pathname, location.origin);
+    const query = new URLSearchParams(location.search);
+    for (const key of ["gclid", "gbraid", "wbraid"]) {
+      const value = query.get(key);
+      if (value && /^[a-z0-9_-]{1,256}$/i.test(value)) page.searchParams.set(key, value);
+    }
+    target.gtag("js", new Date());
+    target.gtag("config", gaId, {
+      page_location: page.href,
+      page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+      campaign_source: visit.utmSource || undefined,
+      campaign_medium: visit.utmMedium || undefined,
+      campaign_name: visit.utmCampaign || undefined
+    });
+    configured = true;
+  }
+  return target.gtag;
+}
+
 export function TrackInteractions() {
+  const pathname = usePathname();
+  const lastPage = useRef<string | null>(null);
+  useEffect(() => {
+    currentVisit();
+    if (gtmId) return;
+    const tag = googleTag();
+    if (lastPage.current && lastPage.current !== pathname) {
+      // Refresh context without duplicating GA4's history-based page view.
+      tag("config", gaId, {
+        update: true,
+        send_page_view: false,
+        page_location: location.origin + pathname,
+        page_referrer: location.origin + lastPage.current
+      });
+    }
+    lastPage.current = pathname;
+  }, [pathname]);
+
   useEffect(() => {
     function handleClick(event: MouseEvent) {
       const target = event.target instanceof Element ? event.target.closest("a") : null;
       if (!target) return;
 
       const href = target.getAttribute("href") || "";
-      const explicitEvent = target.getAttribute("data-track");
-      let eventName = explicitEvent;
-
-      if (!eventName && href.startsWith("tel:")) eventName = "phone_click";
-      if (!eventName && href.startsWith("mailto:")) eventName = "email_click";
-      if (!eventName && href === "/contact") eventName = "quote_cta_click";
-
+      const eventName = target.dataset.track || linkEvent(href, new URL(location.href));
       if (!eventName) return;
-
       trackEvent(eventName, {
-        href,
-        label: target.textContent?.trim() || ""
+        placement: target.closest("[data-placement]")?.getAttribute("data-placement") ||
+          target.closest("header, footer, nav")?.tagName.toLowerCase() || "content"
       });
     }
 
-    document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
+    document.addEventListener("click", handleClick, true);
+    return () => document.removeEventListener("click", handleClick, true);
   }, []);
 
   return null;
 }
 
 export function ThankYouTracking() {
+  const viewed = useRef(false);
   useEffect(() => {
-    trackEvent("lead_thank_you_view", {
-      path: window.location.pathname
-    });
+    if (viewed.current) return;
+    viewed.current = true;
+    trackEvent("lead_thank_you_view");
   }, []);
 
   return null;
 }
 
-export function trackEvent(eventName: string, params: Record<string, unknown> = {}) {
+export function trackEvent(eventName: string, params: Record<string, string | number> = {}, done?: () => void) {
   if (typeof window === "undefined") return;
+  const target = window as TrackingWindow;
+  const fields = {
+    ...params,
+    page_location: location.origin + location.pathname,
+    page_path: location.pathname,
+    landing_page: currentVisit().landingPage
+  };
+  try {
+    if (gtmId) {
+      (target.dataLayer ??= []).push({
+        event: eventName, ...fields,
+        ...(done && { eventCallback: done, eventTimeout: 700 })
+      });
+    } else {
+      googleTag()("event", eventName, {
+        ...fields, send_to: gaId,
+        ...(done && { event_callback: done, event_timeout: 700 })
+      });
+    }
+    target.clarity?.("event", eventName);
+  } catch {
+    // Blocked analytics must never interrupt the quote flow.
+    done?.();
+  }
+}
 
-  const trackingWindow = window as TrackingWindow;
-  trackingWindow.dataLayer = trackingWindow.dataLayer || [];
-  trackingWindow.dataLayer.push({ event: eventName, ...params });
-
-  trackingWindow.gtag?.("event", eventName, params);
-  trackingWindow.clarity?.("event", eventName);
+export function trackQuoteSubmission(params: Record<string, string | number>) {
+  return new Promise<void>((resolve) => {
+    const timeout = window.setTimeout(resolve, 800);
+    trackEvent("generate_lead", params, () => {
+      window.clearTimeout(timeout);
+      resolve();
+    });
+  });
 }

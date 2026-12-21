@@ -47,15 +47,14 @@ export async function POST(request: NextRequest) {
   }
 
   const lead = fieldValidation.data;
-  const sourcePage = lead.sourcePage || request.headers.get("referer") || "";
 
   try {
     await saveQuoteLead({
-      lead: { ...lead, sourcePage },
+      lead,
       pendingUploads: uploadManifest.uploads
     });
 
-    return NextResponse.json({ ok: true, redirectUrl: "/thank-you" });
+    return NextResponse.json({ ok: true, saved: true, redirectUrl: "/thank-you" });
   } catch (error) {
     console.error("Lead submission failed", error);
 

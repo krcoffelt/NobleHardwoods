@@ -1,8 +1,19 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { business, navItems, serviceAreas, services } from "@/data/site";
+import { serviceAreaPages } from "@/data/serviceAreaPages";
 import { ButtonLink } from "./ButtonLink";
 import { Logo } from "./Logo";
+
+function AreaLinks() {
+  return serviceAreas
+    .map((city) => serviceAreaPages.find((page) => page.city === city))
+    .filter((area) => area !== undefined)
+    .slice(0, 8)
+    .map((area) => (
+      <Link key={area.href} href={area.href}>{area.city}</Link>
+    ));
+}
 
 function CompanyLinks() {
   return (
@@ -63,11 +74,7 @@ export function Footer() {
               ))}
             </FooterDetails>
             <FooterDetails title="Service Areas">
-              {serviceAreas.slice(0, 8).map((area) => (
-                <Link key={area} href="/service-areas">
-                  {area}
-                </Link>
-              ))}
+              <AreaLinks />
             </FooterDetails>
             <FooterDetails title="Company">
               <CompanyLinks />
@@ -83,11 +90,7 @@ export function Footer() {
               ))}
             </FooterGroup>
             <FooterGroup title="Service Areas">
-              {serviceAreas.slice(0, 8).map((area) => (
-                <Link key={area} href="/service-areas">
-                  {area}
-                </Link>
-              ))}
+              <AreaLinks />
             </FooterGroup>
             <FooterGroup title="Company">
               <CompanyLinks />

@@ -369,8 +369,8 @@ const serviceAreaContentBySlug: Record<string, ServiceAreaContent> = {
       "Hardwood refinishing, installation, and repair planned for clean transitions and a consistent result across connected Overland Park living spaces.",
     introHeading: "A coordinated plan from existing floors to new rooms.",
     marketOverview: [
-      "Noble’s Overland Park project history includes 34+ completed projects and a documented whole-home installation and refinishing project. That combination of services is useful when one part of a home already has hardwood and another needs new flooring.",
-      "Rather than treating each room as a separate decision, the team considers board direction, transitions, stain and finish choices, and how old and new flooring will read together once the work is complete."
+      "In one of our 34+ Overland Park projects, the homeowners wanted new hardwood in several living areas while keeping the wood in adjoining rooms. We installed the new boards and refinished the existing floors, coordinating stain and sheen where the two met.",
+      "If you’re planning similar work, show us the view from one room into the next. A doorway photo helps us see which direction the boards run and where a transition could go."
     ],
     serviceIntro:
       "Overland Park homeowners can bring Noble one worn room, a damaged section, or a multi-room renovation. The plan accounts for the existing floor and the visual connection between spaces.",
@@ -489,10 +489,10 @@ const serviceAreaContentBySlug: Record<string, ServiceAreaContent> = {
   "hardwood-flooring-prairie-village-ks": {
     seoTitle: "Hardwood Floor Refinishing Prairie Village KS | Noble",
     metaDescription:
-      "Prairie Village hardwood floor refinishing, repair, and installation from Noble Hardwoods, backed by 18+ completed projects in the city.",
+      "Refinishing hardwood in Prairie Village, KS? Compare recoating, sanding and board repairs with Noble Hardwoods. Request a free in-home estimate.",
     heroText:
       "Restoration-minded refinishing, repair, and installation for Prairie Village homes, backed by 18+ completed local projects.",
-    introHeading: "Preserve what works. Resolve what does not.",
+    introHeading: "How much of your original floor can you keep?",
     marketOverview: [
       "For Prairie Village homeowners, the most valuable first step is often an honest assessment of the hardwood already in place. Noble’s 18+ completed projects in the city support a restoration-minded approach: preserve sound flooring, repair problem areas, and replace or extend wood only where the project calls for it.",
       "Details such as board matching, room transitions, stain direction, and finish sheen are considered early because they determine whether repaired, refinished, and newly installed areas feel like parts of one home."

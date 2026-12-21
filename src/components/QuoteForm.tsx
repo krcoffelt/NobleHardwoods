@@ -11,7 +11,9 @@ import {
   validateLeadFiles
 } from "@/lib/lead";
 import { quoteFormName } from "@/lib/quoteForm";
-import { trackEvent } from "./Tracking";
+import { durasealStains } from "@/data/stains";
+import { currentVisit } from "@/lib/attribution";
+import { trackEvent, trackQuoteSubmission } from "./Tracking";
 
 type FormErrors = Record<string, string>;
 type PreparedUpload = {
@@ -38,12 +40,17 @@ const errorClass = "text-xs font-semibold leading-5 text-[#9f2d1c]";
 
 export function QuoteForm({ className = "" }: { className?: string }) {
   const formRef = useRef<HTMLFormElement>(null);
+  const started = useRef(false);
+  const submitting = useRef(false);
+  const [stain, setStain] = useState("");
+  const [fromGallery, setFromGallery] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitLabel, setSubmitLabel] = useState("Get my free estimate");
   const [showDetails, setShowDetails] = useState(false);
   const [tracking, setTracking] = useState({
     sourcePage: "",
+    landingPage: "",
     utmSource: "",
     utmMedium: "",
     utmCampaign: "",
@@ -52,11 +59,14 @@ export function QuoteForm({ className = "" }: { className?: string }) {
 
   useEffect(() => {
     const url = new URL(window.location.href);
+    const slug = url.searchParams.get("stain");
+    if (url.pathname === "/contact" && durasealStains.some((item) => item.slug === slug)) {
+      setStain(slug || "");
+      setFromGallery(true);
+    }
     setTracking({
-      sourcePage: `${url.pathname}${url.search}`,
-      utmSource: url.searchParams.get("utm_source") || "",
-      utmMedium: url.searchParams.get("utm_medium") || "",
-      utmCampaign: url.searchParams.get("utm_campaign") || "",
+      ...currentVisit(),
+      sourcePage: url.pathname,
       startedAt: String(Date.now())
     });
   }, []);
@@ -71,7 +81,7 @@ export function QuoteForm({ className = "" }: { className?: string }) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!formRef.current) return;
+    if (!formRef.current || submitting.current) return;
 
     const formData = new FormData(formRef.current);
     const fieldValidation = validateLeadFields(formData);
@@ -79,6 +89,7 @@ export function QuoteForm({ className = "" }: { className?: string }) {
     const fileErrors = validateLeadFiles(uploadFiles);
 
     if (!fieldValidation.ok || Object.keys(fileErrors).length > 0) {
+      trackEvent("quote_form_error", { stage: "validation" });
       showErrors({
         ...(!fieldValidation.ok ? fieldValidation.errors : {}),
         ...fileErrors
@@ -86,10 +97,13 @@ export function QuoteForm({ className = "" }: { className?: string }) {
       return;
     }
 
+    submitting.current = true;
     setIsSubmitting(true);
     setSubmitLabel("Sending...");
     setErrors({});
 
+    let stage = "upload";
+    let accepted = false;
     try {
       const files = getLeadFiles(uploadFiles);
 
@@ -119,6 +133,7 @@ export function QuoteForm({ className = "" }: { className?: string }) {
           !uploadResult.uploadManifest ||
           !uploadResult.uploads
         ) {
+          trackEvent("quote_form_error", { stage });
           showErrors(
             uploadResult.errors || {
               form: "We could not prepare your project files. Please try again."
@@ -134,11 +149,19 @@ export function QuoteForm({ className = "" }: { className?: string }) {
 
       formData.delete("photos");
       formData.delete("videos");
+      stage = "submission";
       setSubmitLabel("Sending...");
       let redirectUrl = "/thank-you";
 
+      if (formData.get("company")) {
+        window.location.assign(redirectUrl);
+        return;
+      }
       if (useNetlifyForms) {
         formData.delete("started_at");
+        // Keep the color in the existing message field for form exports and
+        // notifications even if the host filters newly declared fields.
+        formData.set("message", fieldValidation.data.message);
         const body = new URLSearchParams();
         for (const [name, value] of formData) {
           if (typeof value === "string") body.append(name, value);
@@ -151,29 +174,42 @@ export function QuoteForm({ className = "" }: { className?: string }) {
         const result = (await response.json()) as {
           ok?: boolean;
           redirectUrl?: string;
+          saved?: boolean;
           errors?: FormErrors;
         };
 
         if (!response.ok || !result.ok) {
+          trackEvent("quote_form_error", { stage });
           showErrors(result.errors || { form: "Something went wrong. Please try again." });
           return;
         }
 
         redirectUrl = result.redirectUrl || redirectUrl;
+        if (!result.saved) {
+          window.location.assign(redirectUrl);
+          return;
+        }
       }
 
-      trackEvent("lead_form_submit_success", {
-        project_type: String(formData.get("project_type") || "Not Sure Yet"),
-        city: String(formData.get("city") || "")
+      accepted = true;
+      await trackQuoteSubmission({
+        project_type: fieldValidation.data.projectType,
+        submission_status: useNetlifyForms ? "form_accepted" : "saved",
+        gallery_referral: Number(fromGallery),
+        has_attachments: Number(files.length > 0)
       });
       window.location.assign(redirectUrl);
     } catch {
+      trackEvent("quote_form_error", { stage });
       showErrors({
         form: "We could not upload your project files or send the request. Please try again, submit without files, or call Noble Hardwoods."
       });
     } finally {
-      setIsSubmitting(false);
-      setSubmitLabel("Get my free estimate");
+      if (!accepted) {
+        submitting.current = false;
+        setIsSubmitting(false);
+        setSubmitLabel("Get my free estimate");
+      }
     }
   }
 
@@ -184,11 +220,18 @@ export function QuoteForm({ className = "" }: { className?: string }) {
       method="post"
       ref={formRef}
       onSubmit={handleSubmit}
-      className={`relative w-full rounded-xl bg-white p-5 text-noble-ink sm:p-7 ${className}`}
+      onChange={() => {
+        if (!started.current) {
+          started.current = true;
+          trackEvent("quote_form_start", { gallery_referral: Number(fromGallery) });
+        }
+      }}
+      className={`relative w-full scroll-mt-24 rounded-xl bg-white p-5 text-noble-ink sm:p-7 ${className}`}
       noValidate
     >
       {useNetlifyForms && <input type="hidden" name="form-name" value={quoteFormName} />}
       <input type="hidden" name="source_page" value={tracking.sourcePage} />
+      <input type="hidden" name="landing_page" value={tracking.landingPage} />
       <input type="hidden" name="utm_source" value={tracking.utmSource} />
       <input type="hidden" name="utm_medium" value={tracking.utmMedium} />
       <input type="hidden" name="utm_campaign" value={tracking.utmCampaign} />
@@ -220,6 +263,17 @@ export function QuoteForm({ className = "" }: { className?: string }) {
         />
       </div>
 
+      {fromGallery && (
+        <label className="mt-5 grid gap-2">
+          <span className={labelClass}>Stain to discuss at your estimate</span>
+          <select className={fieldClass} name="stain" value={stain} onChange={(event) => setStain(event.target.value)}>
+            <option value="">No preference yet</option>
+            {durasealStains.map((item) => (
+              <option key={item.slug} value={item.slug}>DuraSeal {item.name}</option>
+            ))}
+          </select>
+        </label>
+      )}
       <fieldset className="mt-5">
         <legend className={labelClass}>
           What do you need? <span className="font-normal text-noble-muted">Optional</span>

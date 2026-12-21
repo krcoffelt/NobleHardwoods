@@ -29,6 +29,11 @@ export type ServicePage = {
   image: string;
   imageAlt: string;
   includes: string[];
+  estimateGuide?: {
+    heading: string;
+    text: string;
+    links: { label: string; href: string }[];
+  };
   problems: string[];
   detailHeading?: string;
   detailEyebrow?: string;
@@ -67,7 +72,15 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Sanding & Refinishing",
     h1: "Hardwood Floor Refinishing in Kansas City",
     intro:
-      "Bring scratched, dull, or worn hardwood floors back to life with a careful refinishing process built around craftsmanship, clean work, and a finish that fits your home.",
+      "Show us the worn paths, scratches or stains in your floor. We’ll check whether a fresh coat will do or whether the wood needs sanding, repairs or a new color.",
+    estimateGuide: {
+      heading: "Does your floor need sanding?",
+      text: "If the finish is intact but dull, a screen and recoat may be enough. Bare patches or a change in color usually call for sanding. For one homeowner, we refinished the original red oak and kept the look natural. Repairs, stairs and the number of connected rooms all affect the estimate.",
+      links: [
+        { label: "What affects refinishing costs in Kansas City?", href: "/blog/hardwood-floor-refinishing-cost-kansas-city" },
+        { label: "Compare stain colors on red and white oak", href: "/stain-gallery" }
+      ]
+    },
     image: "/images/project-flooring/guillen-home-dining-room-hardwood-floor.webp",
     imageAlt: "Refinished hardwood floors in the bright Guillen home dining room",
     includes: [
@@ -166,7 +179,16 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Installation",
     h1: "Hardwood Floor Installation in Kansas City",
     intro:
-      "Upgrade your home with hardwood floors installed by a Kansas City team focused on detail, beauty, and long-term durability.",
+      "Whether you’re replacing carpet or extending hardwood into the next room, we’ll help you choose boards, plan the layout and decide where new flooring meets old.",
+    estimateGuide: {
+      heading: "Where will the new boards meet the old?",
+      text: "In an Overland Park home, we installed hardwood in several living areas and refinished the adjoining floors. We chose the stain and sheen together at the transitions. For your estimate, a photo across the doorway helps us see the board width, direction and change in height.",
+      links: [
+        { label: "See the Overland Park installation", href: "/projects/floor-installation-and-refinishing-in-overland-park-ks" },
+        { label: "Explore floor matching and lace-in options", href: "/hardwood-floor-matching-lace-in-kansas-city" },
+        { label: "Plan your installation budget", href: "/blog/hardwood-floor-installation-cost-kansas-city" }
+      ]
+    },
     image: "/images/project-flooring/apartment-kitchen-hardwood-floor-1.webp",
     imageAlt: "New hardwood flooring installed in a modern apartment kitchen",
     includes: [
@@ -227,7 +249,15 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Repairs",
     h1: "Hardwood Floor Repair in Kansas City",
     intro:
-      "From damaged boards to water spots and lace-in repairs, Noble Hardwoods helps Kansas City homeowners restore hardwood floors without replacing more than necessary.",
+      "We repair damaged boards, fill gaps left by a remodel and assess pet stains and water marks. Send a photo so we can see where the damage stops and the sound boards begin.",
+    estimateGuide: {
+      heading: "Can you replace just a few boards?",
+      text: "A split plank may need replacement even when the surrounding floor is sound. In Briarcliff, we laced new boards into the existing hardwood and refinished the connecting area. For an estimate, include a close-up of the damage and a wider photo showing the nearest doorway.",
+      links: [
+        { label: "See the Briarcliff repair", href: "/projects/installation-repair-and-refinish-in-briarcliff-mo" },
+        { label: "Add photos to a repair estimate request", href: "/contact#quote-request-form" }
+      ]
+    },
     image: "/images/project-flooring/robinson-home-galley-kitchen-hardwood-floor.webp",
     imageAlt: "Restored hardwood flooring through a remodeled galley kitchen",
     includes: [

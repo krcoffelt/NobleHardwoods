@@ -28,7 +28,7 @@ export function InteriorHero({
   proof
 }: InteriorHeroProps) {
   return (
-    <section className="bg-noble-night px-3 pb-3 text-white">
+    <section data-placement="hero" className="bg-noble-night px-3 pb-3 text-white">
       <div className="mx-auto grid max-w-[96rem] gap-6 lg:min-h-[36rem] lg:grid-cols-[0.92fr_1fr]">
         <div className="hero-enter-copy flex min-w-0 flex-col justify-center px-2 pb-6 pt-10 sm:px-8 sm:pt-14 lg:py-16 lg:pl-11">
           <p className="max-w-full text-sm font-medium text-white/60">{eyebrow}</p>

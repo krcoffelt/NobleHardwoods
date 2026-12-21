@@ -107,12 +107,22 @@ export default async function ServicePage({ params }: ServicePageProps) {
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <div>
             <h2 className="text-4xl font-black uppercase leading-[0.96] tracking-normal text-noble-ink sm:text-5xl">
-              Hardwood work planned around the home, not a generic checklist.
+              {page.estimateGuide?.heading ?? "Planning your hardwood project"}
             </h2>
             <p className="mt-5 max-w-xl text-base leading-8 text-noble-ink/68">
-              Every project starts with the floor condition, the rooms involved, and the
-              result you want to live with for years.
+              {page.estimateGuide?.text ?? "Every project starts with the floor condition, the rooms involved, and the result you want to live with for years."}
             </p>
+            {page.estimateGuide && (
+              <ul className="mt-5 grid gap-3 text-sm font-bold">
+                {page.estimateGuide.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="inline-block py-1 underline decoration-noble-tiger underline-offset-4 hover:text-noble-orange">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <div className="grid gap-px bg-noble-ink/12 sm:grid-cols-2">
             {page.includes.map((item, index) => (
