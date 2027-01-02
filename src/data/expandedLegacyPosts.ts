@@ -17,7 +17,7 @@ export const expandedLegacyPosts: BlogPost[] = [
     href: "/blog/how-to-care-for-your-hardwood-floors",
     date: "October 30, 2023",
     datePublished: "2023-10-30",
-    dateModified: "2026-09-25",
+    dateModified: "2027-01-02",
     category: "Maintenance",
     ...author,
     image: "/images/projects/kitchen-hardwood-floors.jpg",
@@ -46,6 +46,12 @@ export const expandedLegacyPosts: BlogPost[] = [
           "Blot spills promptly with a soft absorbent cloth",
           "Use only a small amount of finish-compatible cleaner",
           "Wash or replace dirty pads so grit is not dragged into the next room"
+        ],
+        links: [
+          {
+            label: "Check for salt tracks, tree stand marks and chair scratches after the holidays",
+            href: "/blog/new-year-hardwood-floor-care-kansas-city"
+          }
         ]
       },
       {

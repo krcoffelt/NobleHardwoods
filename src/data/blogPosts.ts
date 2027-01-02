@@ -3,6 +3,7 @@ import { seoOpportunityPosts } from "./seoOpportunityPosts";
 import { solidEngineeredPost } from "./solidEngineeredPost";
 import { carpetToHardwoodPost } from "./carpetToHardwoodPost";
 import { winterFloorGapsPost } from "./winterFloorGapsPost";
+import { newYearFloorCarePost } from "./newYearFloorCarePost";
 
 export type BlogLink = {
   label: string;
@@ -62,6 +63,7 @@ const nobleAuthor = {
 };
 
 export const blogPosts: BlogPost[] = [
+  newYearFloorCarePost,
   winterFloorGapsPost,
   carpetToHardwoodPost,
   solidEngineeredPost,
